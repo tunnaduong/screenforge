@@ -41,7 +41,27 @@
       "inputs" : [
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/_P.swift"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/ClientSettings.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/Discovery.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/RemoteDesktopView+iOS.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/RemoteDesktopView+macOS.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/SavedConnections.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/SessionController.swift"
         },
         {
           "kind" : "file",
@@ -80,7 +100,12 @@
       "moduleName" : "RDClient",
       "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDClient.swiftmodule",
       "objects" : [
-        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/_P.swift.o"
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/ClientSettings.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/Discovery.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/RemoteDesktopView+iOS.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/RemoteDesktopView+macOS.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/SavedConnections.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/SessionController.swift.o"
       ],
       "otherArguments" : [
         "-target",
@@ -145,7 +170,27 @@
       "outputs" : [
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/_P.swift.o"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/ClientSettings.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/Discovery.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/RemoteDesktopView+iOS.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/RemoteDesktopView+macOS.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/SavedConnections.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/SessionController.swift.o"
         },
         {
           "kind" : "file",
@@ -154,7 +199,12 @@
       ],
       "prepareForIndexing" : false,
       "sources" : [
-        "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/_P.swift"
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/ClientSettings.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/Discovery.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/RemoteDesktopView+iOS.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/RemoteDesktopView+macOS.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/SavedConnections.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/SessionController.swift"
       ],
       "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build",
       "wholeModuleOptimization" : false
@@ -166,7 +216,7 @@
       "inputs" : [
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDClientTests/_P.swift"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDClientTests/ClientTests.swift"
         },
         {
           "kind" : "file",
@@ -197,7 +247,7 @@
       "moduleName" : "RDClientTests",
       "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDClientTests.swiftmodule",
       "objects" : [
-        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/_P.swift.o"
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/ClientTests.swift.o"
       ],
       "otherArguments" : [
         "-target",
@@ -261,7 +311,7 @@
       "outputs" : [
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/_P.swift.o"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/ClientTests.swift.o"
         },
         {
           "kind" : "file",
@@ -270,7 +320,7 @@
       ],
       "prepareForIndexing" : false,
       "sources" : [
-        "/Users/tunnaduong/dev/ScreenForge/Tests/RDClientTests/_P.swift"
+        "/Users/tunnaduong/dev/ScreenForge/Tests/RDClientTests/ClientTests.swift"
       ],
       "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build",
       "wholeModuleOptimization" : false
@@ -1067,7 +1117,7 @@
       "inputs" : [
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDRenderingTests/_P.swift"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDRenderingTests/RenderingTests.swift"
         },
         {
           "kind" : "file",
@@ -1086,7 +1136,7 @@
       "moduleName" : "RDRenderingTests",
       "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDRenderingTests.swiftmodule",
       "objects" : [
-        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/_P.swift.o"
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/RenderingTests.swift.o"
       ],
       "otherArguments" : [
         "-target",
@@ -1148,7 +1198,7 @@
       "outputs" : [
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/_P.swift.o"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/RenderingTests.swift.o"
         },
         {
           "kind" : "file",
@@ -1157,7 +1207,7 @@
       ],
       "prepareForIndexing" : false,
       "sources" : [
-        "/Users/tunnaduong/dev/ScreenForge/Tests/RDRenderingTests/_P.swift"
+        "/Users/tunnaduong/dev/ScreenForge/Tests/RDRenderingTests/RenderingTests.swift"
       ],
       "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build",
       "wholeModuleOptimization" : false
@@ -1599,7 +1649,7 @@
       "inputs" : [
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/vnc-probe/main.swift"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/vnc-probe/Probe.swift"
         },
         {
           "kind" : "file",
@@ -1626,7 +1676,7 @@
       "moduleName" : "vnc_probe",
       "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/vnc_probe.swiftmodule",
       "objects" : [
-        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/vnc_probe.build/main.swift.o"
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/vnc_probe.build/Probe.swift.o"
       ],
       "otherArguments" : [
         "-target",
@@ -1692,7 +1742,7 @@
       "outputs" : [
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/vnc_probe.build/main.swift.o"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/vnc_probe.build/Probe.swift.o"
         },
         {
           "kind" : "file",
@@ -1701,7 +1751,7 @@
       ],
       "prepareForIndexing" : false,
       "sources" : [
-        "/Users/tunnaduong/dev/ScreenForge/Sources/vnc-probe/main.swift"
+        "/Users/tunnaduong/dev/ScreenForge/Sources/vnc-probe/Probe.swift"
       ],
       "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/vnc_probe.build",
       "wholeModuleOptimization" : false
@@ -1718,7 +1768,12 @@
       "-package-name",
       "screenforge",
       "-c",
-      "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/_P.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/ClientSettings.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/Discovery.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/RemoteDesktopView+iOS.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/RemoteDesktopView+macOS.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/SavedConnections.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/SessionController.swift",
       "-I",
       "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
       "-target",
@@ -1788,7 +1843,7 @@
       "-package-name",
       "screenforge",
       "-c",
-      "/Users/tunnaduong/dev/ScreenForge/Tests/RDClientTests/_P.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Tests/RDClientTests/ClientTests.swift",
       "-I",
       "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
       "-target",
@@ -2280,7 +2335,7 @@
       "-package-name",
       "screenforge",
       "-c",
-      "/Users/tunnaduong/dev/ScreenForge/Tests/RDRenderingTests/_P.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Tests/RDRenderingTests/RenderingTests.swift",
       "-I",
       "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
       "-target",
@@ -2563,7 +2618,7 @@
       "-package-name",
       "screenforge",
       "-c",
-      "/Users/tunnaduong/dev/ScreenForge/Sources/vnc-probe/main.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/vnc-probe/Probe.swift",
       "-I",
       "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
       "-target",
@@ -2742,7 +2797,27 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/_P.swift"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/ClientSettings.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/Discovery.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/RemoteDesktopView+iOS.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/RemoteDesktopView+macOS.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/SavedConnections.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDClient/SessionController.swift"
         }
       ],
       "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/sources"
@@ -2756,7 +2831,7 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDClientTests/_P.swift"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDClientTests/ClientTests.swift"
         }
       ],
       "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/sources"
@@ -2918,7 +2993,7 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDRenderingTests/_P.swift"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDRenderingTests/RenderingTests.swift"
         }
       ],
       "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/sources"
@@ -3010,11 +3085,31 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/_P.swift.o"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/ClientSettings.swift.o"
         },
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/_P.swift.o"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/Discovery.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/RemoteDesktopView+iOS.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/RemoteDesktopView+macOS.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/SavedConnections.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/SessionController.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/ClientTests.swift.o"
         },
         {
           "kind" : "file",
@@ -3106,7 +3201,7 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/_P.swift.o"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/RenderingTests.swift.o"
         },
         {
           "kind" : "file",
@@ -3304,7 +3399,7 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/vnc_probe.build/main.swift.o"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/vnc_probe.build/Probe.swift.o"
         }
       ],
       "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/vnc-probe.product/Objects.LinkFileList"
@@ -3318,7 +3413,7 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/vnc-probe/main.swift"
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/vnc-probe/Probe.swift"
         }
       ],
       "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/vnc_probe.build/sources"

@@ -2,11 +2,11 @@
   "": {
     "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/master.swiftdeps"
   },
-  "/Users/tunnaduong/dev/ScreenForge/Tests/RDClientTests/_P.swift": {
-    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/_P.d",
-    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/_P.swift.o",
-    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/_P~partial.swiftmodule",
-    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/_P.swiftdeps",
-    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/_P.dia"
+  "/Users/tunnaduong/dev/ScreenForge/Tests/RDClientTests/ClientTests.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/ClientTests.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/ClientTests.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/ClientTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/ClientTests.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClientTests.build/ClientTests.dia"
   }
 }

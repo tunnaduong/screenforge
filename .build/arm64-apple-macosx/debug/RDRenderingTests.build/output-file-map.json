@@ -2,11 +2,11 @@
   "": {
     "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/master.swiftdeps"
   },
-  "/Users/tunnaduong/dev/ScreenForge/Tests/RDRenderingTests/_P.swift": {
-    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/_P.d",
-    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/_P.swift.o",
-    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/_P~partial.swiftmodule",
-    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/_P.swiftdeps",
-    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/_P.dia"
+  "/Users/tunnaduong/dev/ScreenForge/Tests/RDRenderingTests/RenderingTests.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/RenderingTests.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/RenderingTests.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/RenderingTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/RenderingTests.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/RenderingTests.dia"
   }
 }

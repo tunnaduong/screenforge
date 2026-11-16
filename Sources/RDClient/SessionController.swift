@@ -1,0 +1,353 @@
+import Combine
+import CoreVideo
+import Foundation
+import RDClipboard
+import RDConnection
+import RDCore
+import RDInput
+import RDRendering
+import RDVNC
+
+/// Bridges connection frames into the renderer's mailbox.
+final class RendererFrameSink: FrameSink, @unchecked Sendable {
+    private let frameBuffer: FrameBuffer
+    init(_ frameBuffer: FrameBuffer) { self.frameBuffer = frameBuffer }
+    func present(_ pixelBuffer: CVPixelBuffer, frameID: UInt64) {
+        frameBuffer.push(RenderFrame(pixelBuffer: pixelBuffer, frameID: frameID))
+    }
+}
+
+/// Creates protocol implementations. New protocols (RDP, SSH, screenforge://) plug in here.
+public enum ConnectionFactory {
+    public static func make(url: ConnectionURL, credentials: ConnectionCredentials, sink: any FrameSink) throws -> any RemoteConnection {
+        switch url.kind {
+        case .vnc:
+            return VNCConnection(url: url, credentials: credentials, frameSink: sink)
+        case .rdp, .ssh, .screenforge:
+            throw ConnectionError.unsupportedProtocol(url.kind)
+        }
+    }
+}
+
+/// What the HUD shows.
+public struct SessionStats: Equatable, Sendable {
+    public var fps: Double = 0
+    public var latencyMs: Double?
+    public var bandwidthMbps: Double = 0
+    public var decodeMs: Double?
+    public var renderMs: Double?
+    public var width = 0
+    public var height = 0
+    public var protocolName = "VNC"
+    public var encoding = "—"
+}
+
+/// One remote desktop session: connection lifecycle, automatic reconnection, credentials prompt,
+/// statistics and clipboard. UI binds to the published properties; all networking and decoding
+/// happen off the main thread inside the connection.
+@MainActor
+public final class SessionController: ObservableObject, Identifiable {
+    public enum State: Equatable {
+        case idle
+        case connecting
+        case connected
+        case reconnecting(attempt: Int, maxAttempts: Int)
+        case needsCredentials(CredentialRequirement, message: String?)
+        case failed(String)
+        case disconnected
+    }
+
+    public static let maxReconnectAttempts = 10
+
+    public let id = UUID()
+    public let url: ConnectionURL
+    public let title: String
+    public let savedConnectionID: UUID?
+    public let renderer: MetalRenderer?
+
+    @Published public private(set) var state: State = .idle
+    @Published public private(set) var desktopName: String?
+    @Published public private(set) var desktopSize: CGSize = .zero
+    @Published public private(set) var screens: [RemoteScreen] = []
+    @Published public private(set) var stats = SessionStats()
+    @Published public var scalingMode: ScalingMode { didSet { renderer?.scalingMode = scalingMode } }
+    @Published public var clipboardSyncEnabled: Bool { didSet { clipboard?.isEnabled = clipboardSyncEnabled } }
+    /// Sticky modifiers from the on-screen modifier bar (iOS).
+    @Published public private(set) var latchedModifiers: ModifierFlags = []
+
+    public var autoReconnect = true
+    /// Called after a successful login with credentials the user typed (to offer saving them).
+    public var onCredentialsAccepted: ((ConnectionCredentials) -> Void)?
+    public var onConnected: (() -> Void)?
+
+    private var credentials: ConnectionCredentials
+    private var enteredCredentials = false
+    private var connection: (any RemoteConnection)?
+    private var runTask: Task<Void, Never>?
+    private var statsTask: Task<Void, Never>?
+    private var clipboard: ClipboardSyncService?
+    private let sink: RendererFrameSink?
+    private let log = Log("session")
+    private var lastBytes: UInt64 = 0
+    private var lastFrames: UInt64 = 0
+
+    public init(
+        url: ConnectionURL,
+        title: String? = nil,
+        credentials: ConnectionCredentials,
+        savedConnectionID: UUID? = nil,
+        scalingMode: ScalingMode = .fit,
+        clipboardSync: Bool = true
+    ) {
+        self.url = url
+        self.title = title ?? url.host
+        self.credentials = credentials
+        self.savedConnectionID = savedConnectionID
+        self.scalingMode = scalingMode
+        clipboardSyncEnabled = clipboardSync
+        let renderer = try? MetalRenderer()
+        self.renderer = renderer
+        renderer?.scalingMode = scalingMode
+        sink = renderer.map { RendererFrameSink($0.frameBuffer) }
+    }
+
+    /// The session is inside an encrypted tunnel (Tailscale) or the protocol encrypts by itself.
+    public var isEncrypted: Bool {
+        (connection?.isTransportEncrypted ?? false) || url.isTailscaleAddress || url.isLoopback
+    }
+
+    public var isActive: Bool {
+        switch state {
+        case .connecting, .connected, .reconnecting: true
+        default: false
+        }
+    }
+
+    // MARK: Lifecycle
+
+    public func connect() {
+        guard runTask == nil else { return }
+        guard renderer != nil else {
+            state = .failed("Metal is not available on this device.")
+            return
+        }
+        runTask = Task { [weak self] in
+            await self?.run()
+            self?.runTask = nil
+        }
+    }
+
+    public func disconnect() {
+        runTask?.cancel()
+        runTask = nil
+        connection?.sendInput(.releaseAll)
+        connection?.disconnect()
+        connection = nil
+        stopServices()
+        state = .disconnected
+    }
+
+    /// Retry after a failure or credential prompt.
+    public func submitCredentials(username: String?, password: String) {
+        credentials.username = (username?.isEmpty ?? true) ? credentials.username : username
+        credentials.password = password
+        enteredCredentials = true
+        state = .idle
+        connect()
+    }
+
+    public func retry() {
+        state = .idle
+        connect()
+    }
+
+    private func run() async {
+        var attempt = 0
+        let backoff = ExponentialBackoff(initial: 0.5, multiplier: 2, maximum: 8)
+        while !Task.isCancelled {
+            state = attempt == 0 ? .connecting : .reconnecting(attempt: attempt, maxAttempts: Self.maxReconnectAttempts)
+            let outcome = await runOnce()
+            if Task.isCancelled { return }
+            switch outcome {
+            case .userClosed:
+                state = .disconnected
+                return
+            case let .failed(error):
+                if case let .credentialsRequired(requirement) = error {
+                    state = .needsCredentials(requirement, message: nil)
+                    return
+                }
+                if case let .authenticationFailed(reason) = error {
+                    state = .needsCredentials(credentials.username == nil ? .password : .usernameAndPassword, message: reason)
+                    return
+                }
+                guard error.isRetryable, autoReconnect, attempt < Self.maxReconnectAttempts else {
+                    state = .failed(error.localizedDescription)
+                    return
+                }
+                attempt += 1
+                log.info("Reconnecting in a moment (attempt \(attempt)): \(error.localizedDescription)")
+                state = .reconnecting(attempt: attempt, maxAttempts: Self.maxReconnectAttempts)
+                try? await Task.sleep(nanoseconds: UInt64(backoff.delay(forAttempt: attempt) * 1_000_000_000))
+            case .establishedThenLost:
+                attempt = 0 // a working session dropped: start a fresh retry budget
+            }
+        }
+    }
+
+    private enum Outcome {
+        case userClosed
+        case failed(ConnectionError)
+        case establishedThenLost
+    }
+
+    private func runOnce() async -> Outcome {
+        guard let sink else { return .failed(.connectionFailed("No renderer")) }
+        let connection: any RemoteConnection
+        do {
+            connection = try ConnectionFactory.make(url: url, credentials: credentials, sink: sink)
+            self.connection = connection
+            try await connection.connect()
+        } catch {
+            self.connection = nil
+            return .failed(error as? ConnectionError ?? .connectionFailed(error.localizedDescription))
+        }
+
+        state = .connected
+        log.info("Session established with \(url.host)")
+        onConnected?()
+        if enteredCredentials {
+            enteredCredentials = false
+            onCredentialsAccepted?(credentials)
+        }
+        startServices(connection)
+
+        for await event in connection.events {
+            switch event {
+            case let .desktopName(name):
+                desktopName = name
+            case let .desktopResized(width, height):
+                desktopSize = CGSize(width: width, height: height)
+                renderer?.flushTextureCache()
+            case let .screensChanged(list):
+                screens = list
+            case let .clipboard(data):
+                clipboard?.applyRemote(data)
+            case .bell:
+                break
+            case let .disconnected(error):
+                stopServices()
+                self.connection = nil
+                guard let error else { return .userClosed }
+                return error.isRetryable ? .establishedThenLost : .failed(error)
+            }
+        }
+        stopServices()
+        return Task.isCancelled ? .userClosed : .establishedThenLost
+    }
+
+    private func startServices(_ connection: any RemoteConnection) {
+        lastBytes = 0
+        lastFrames = 0
+        statsTask?.cancel()
+        statsTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                self?.refreshStats()
+            }
+        }
+        let clipboard = ClipboardSyncService(pasteboard: SystemPasteboard())
+        clipboard.isEnabled = clipboardSyncEnabled
+        clipboard.start { [weak connection] data in connection?.sendClipboard(data) }
+        self.clipboard = clipboard
+    }
+
+    private func stopServices() {
+        statsTask?.cancel()
+        statsTask = nil
+        clipboard?.stop()
+        clipboard = nil
+    }
+
+    private func refreshStats() {
+        guard let connection else { return }
+        let c = connection.stats
+        let r = renderer?.stats
+        var s = SessionStats()
+        s.fps = r?.presentedFPS ?? Double(c.framesPresented - lastFrames)
+        s.bandwidthMbps = Double(c.bytesReceived &- lastBytes) * 8 / 1_000_000
+        s.latencyMs = c.inputToUpdateMs
+        s.decodeMs = c.decodeMs
+        s.renderMs = r?.gpuMs
+        s.width = c.width
+        s.height = c.height
+        s.protocolName = url.kind.displayName
+        s.encoding = c.encoding
+        lastBytes = c.bytesReceived
+        lastFrames = c.framesPresented
+        stats = s
+    }
+
+    // MARK: Input
+
+    public func send(_ input: RemoteInput) {
+        guard state == .connected, let connection else { return }
+        connection.sendInput(input)
+    }
+
+    /// Sends typed text, applying latched modifiers (e.g. ⌘ + "c") and then releasing them.
+    public func sendText(_ text: String) {
+        guard !latchedModifiers.isEmpty else {
+            send(.text(text))
+            return
+        }
+        for scalar in text.unicodeScalars {
+            let chars = String(scalar)
+            send(.key(KeyInput(usage: 0, characters: chars, isDown: true, modifiers: latchedModifiers)))
+            send(.key(KeyInput(usage: 0, characters: chars, isDown: false, modifiers: latchedModifiers)))
+        }
+        releaseLatchedModifiers()
+    }
+
+    /// Presses and releases a special key (Esc, Tab, arrows…) honoring latched modifiers.
+    public func tapKey(usage: UInt16) {
+        send(.key(KeyInput(usage: usage, characters: nil, isDown: true, modifiers: latchedModifiers)))
+        send(.key(KeyInput(usage: usage, characters: nil, isDown: false, modifiers: latchedModifiers)))
+        releaseLatchedModifiers()
+    }
+
+    public func toggleLatchedModifier(_ modifier: ModifierFlags) {
+        let usage = Self.usage(for: modifier)
+        if latchedModifiers.contains(modifier) {
+            latchedModifiers.remove(modifier)
+            send(.key(KeyInput(usage: usage, characters: nil, isDown: false, modifiers: latchedModifiers)))
+        } else {
+            latchedModifiers.insert(modifier)
+            send(.key(KeyInput(usage: usage, characters: nil, isDown: true, modifiers: latchedModifiers)))
+        }
+    }
+
+    private func releaseLatchedModifiers() {
+        for modifier in [ModifierFlags.command, .option, .control, .shift] where latchedModifiers.contains(modifier) {
+            toggleLatchedModifier(modifier)
+        }
+    }
+
+    static func usage(for modifier: ModifierFlags) -> UInt16 {
+        switch modifier {
+        case .command: HIDUsage.leftCommand
+        case .option: HIDUsage.leftOption
+        case .control: HIDUsage.leftControl
+        default: HIDUsage.leftShift
+        }
+    }
+
+    public func sendClipboardNow() {
+        guard let connection, let data = SystemPasteboard().readItems(maxBytes: ClipboardSyncService.maxPayloadBytes).nilIfEmpty else { return }
+        connection.sendClipboard(ClipboardData(items: data))
+    }
+}
+
+extension Array {
+    var nilIfEmpty: Self? { isEmpty ? nil : self }
+}
