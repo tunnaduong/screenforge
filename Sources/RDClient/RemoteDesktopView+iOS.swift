@@ -212,7 +212,8 @@ public final class RemoteDesktopUIView: MetalView, UIKeyInput, UIGestureRecogniz
         let dx = scrollAxes.x ? delta.x : 0
         let dy = scrollAxes.y ? delta.y : 0
         guard dx != 0 || dy != 0 else { return }
-        session?.send(.scroll(dx: dx, dy: dy, isPrecise: true))
+        // Negated: the content follows the fingers (the protocol's positive dy scrolls the view up).
+        session?.send(.scroll(dx: -dx, dy: -dy, isPrecise: true))
     }
 
     // MARK: Momentum

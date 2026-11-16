@@ -136,6 +136,11 @@ public final class SessionController: ObservableObject, Identifiable {
         self.renderer = renderer
         renderer?.scalingMode = scalingMode
         sink = renderer.map { RendererFrameSink($0.frameBuffer) }
+        if url.kind == .screenforge {
+            // The agent doesn't send a pointer image yet, so don't draw a stand-in arrow over the video.
+            renderer?.setCursor(nil)
+            showsCursorOverlay = false
+        }
     }
 
     /// The session is inside an encrypted tunnel (Tailscale) or the protocol encrypts by itself.
