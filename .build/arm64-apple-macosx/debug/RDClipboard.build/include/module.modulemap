@@ -1,0 +1,3 @@
+module RDClipboard {
+    header "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/include/RDClipboard-Swift.h"
+}

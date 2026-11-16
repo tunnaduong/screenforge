@@ -1,0 +1,3 @@
+module RDRendering {
+    header "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/include/RDRendering-Swift.h"
+}

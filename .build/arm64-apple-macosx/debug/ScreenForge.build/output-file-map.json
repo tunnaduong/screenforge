@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForge.build/master.swiftdeps"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/ScreenForge/main.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForge.build/main.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForge.build/main.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForge.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForge.build/main.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForge.build/main.dia"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "": {
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/master.swiftdeps"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDClipboard/ClipboardSync.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/ClipboardSync.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/ClipboardSync.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/ClipboardSync~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/ClipboardSync.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/ClipboardSync.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDClipboard/PlatformPasteboard.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/PlatformPasteboard.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/PlatformPasteboard.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/PlatformPasteboard~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/PlatformPasteboard.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/PlatformPasteboard.dia"
+  }
+}

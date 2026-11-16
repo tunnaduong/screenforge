@@ -1,0 +1,47 @@
+{
+  "": {
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/master.swiftdeps"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/BinaryCoding.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/BinaryCoding.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/BinaryCoding.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/BinaryCoding~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/BinaryCoding.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/BinaryCoding.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/InputEvent.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/InputEvent.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/InputEvent.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/InputEvent~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/InputEvent.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/InputEvent.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/KeyMap.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/KeyMap.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/KeyMap.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/KeyMap~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/KeyMap.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/KeyMap.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/ProtocolConstants.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/ProtocolConstants.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/ProtocolConstants.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/ProtocolConstants~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/ProtocolConstants.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/ProtocolConstants.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/RemoteFrame.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/RemoteFrame.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/RemoteFrame.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/RemoteFrame~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/RemoteFrame.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/RemoteFrame.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/SessionMessages.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/SessionMessages.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/SessionMessages.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/SessionMessages~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/SessionMessages.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/SessionMessages.dia"
+  }
+}

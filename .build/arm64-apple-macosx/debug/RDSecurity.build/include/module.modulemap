@@ -1,0 +1,3 @@
+module RDSecurity {
+    header "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/include/RDSecurity-Swift.h"
+}

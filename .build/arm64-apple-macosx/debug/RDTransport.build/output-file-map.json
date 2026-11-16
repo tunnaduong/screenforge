@@ -1,0 +1,26 @@
+{
+  "": {
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/master.swiftdeps"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/Bonjour.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/Bonjour.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/Bonjour.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/Bonjour~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/Bonjour.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/Bonjour.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/FrameTransport.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/FrameTransport.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/FrameTransport.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/FrameTransport~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/FrameTransport.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/FrameTransport.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/NetworkConnection.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/NetworkConnection.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/NetworkConnection.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/NetworkConnection~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/NetworkConnection.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/NetworkConnection.dia"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "": {
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/master.swiftdeps"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDRendering/FrameBuffer.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/FrameBuffer.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/FrameBuffer.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/FrameBuffer~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/FrameBuffer.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/FrameBuffer.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDRendering/MetalRenderer.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/MetalRenderer.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/MetalRenderer.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/MetalRenderer~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/MetalRenderer.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/MetalRenderer.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDRendering/MetalView.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/MetalView.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/MetalView.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/MetalView~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/MetalView.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/MetalView.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDRendering/RenderPipeline.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/RenderPipeline.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/RenderPipeline.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/RenderPipeline~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/RenderPipeline.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/RenderPipeline.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDRendering/TexturePool.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/TexturePool.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/TexturePool.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/TexturePool~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/TexturePool.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/TexturePool.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/Sources/RDRendering/ViewportLayout.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/ViewportLayout.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/ViewportLayout.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/ViewportLayout~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/ViewportLayout.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/ViewportLayout.dia"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/DerivedSources/resource_bundle_accessor.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/resource_bundle_accessor.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/resource_bundle_accessor.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/resource_bundle_accessor~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/resource_bundle_accessor.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/resource_bundle_accessor.dia"
+  }
+}

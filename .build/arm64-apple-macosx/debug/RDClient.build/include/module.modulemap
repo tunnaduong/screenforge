@@ -1,0 +1,3 @@
+module RDClient {
+    header "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/include/RDClient-Swift.h"
+}

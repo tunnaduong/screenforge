@@ -1,0 +1,3 @@
+module RDCore {
+    header "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCore.build/include/RDCore-Swift.h"
+}

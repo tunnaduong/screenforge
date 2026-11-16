@@ -1,0 +1,3 @@
+module RDAgent {
+    header "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/include/RDAgent-Swift.h"
+}

@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgePackageTests.build/master.swiftdeps"
+  },
+  "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgePackageTests.derived/runner.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgePackageTests.build/runner.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgePackageTests.build/runner.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgePackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgePackageTests.build/runner.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgePackageTests.build/runner.dia"
+  }
+}
