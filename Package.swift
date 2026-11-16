@@ -1,94 +1,62 @@
 // swift-tools-version: 6.0
 //
-// ScreenForge — free, open-source, Metal-accelerated remote desktop for Apple platforms.
+// ScreenForge — free, native, Metal-accelerated remote desktop client for Apple platforms.
+// No backend, no agent: connects directly to VNC (and later RDP/SSH) servers over LAN or Tailscale.
 //
-// Module names are intentionally brand-neutral ("RD" = Remote Desktop) so the product
-// can be renamed by editing `RDCore/Brand.swift` and the executable product names only.
+// Module names are brand-neutral ("RD" = Remote Desktop) so the product can be renamed by editing
+// `RDCore/Brand.swift`, `project.yml` and the app target only.
 
 import PackageDescription
 
-let swift5: [SwiftSetting] = [
+let settings: [SwiftSetting] = [
     .swiftLanguageMode(.v5),
     .enableUpcomingFeature("ExistentialAny"),
 ]
 
 let package = Package(
     name: "ScreenForge",
-    platforms: [
-        .macOS(.v14),
-        .iOS(.v17),
-    ],
+    platforms: [.macOS(.v14), .iOS(.v17)],
     products: [
-        .executable(name: "ScreenForge", targets: ["ScreenForge"]),
-        .executable(name: "screenforge-agent", targets: ["ScreenForgeAgent"]),
-        .executable(name: "rd-bench", targets: ["rd-bench"]),
         .library(name: "RDClient", targets: ["RDClient"]),
-        .library(name: "RDAgent", targets: ["RDAgent"]),
+        .executable(name: "vnc-probe", targets: ["vnc-probe"]),
     ],
     targets: [
-        // Shared foundation: branding, logging, diagnostics, small utilities.
-        .target(name: "RDCore", swiftSettings: swift5),
+        // System zlib (ships with every Apple SDK) — used by the VNC ZRLE/Zlib decoders.
+        .systemLibrary(name: "CZlib", path: "Sources/CZlib"),
 
-        // Wire protocol: binary coding, message definitions, key maps. Pure Swift, no I/O.
-        .target(name: "RDProtocol", dependencies: ["RDCore"], swiftSettings: swift5),
+        // Branding, logging, diagnostics, small utilities.
+        .target(name: "RDCore", swiftSettings: settings),
 
-        // Byte-level framed transports (Network.framework TCP, in-memory pipes) and Bonjour.
-        .target(name: "RDTransport", dependencies: ["RDCore"], swiftSettings: swift5),
+        // Protocol-neutral input model (keys as USB HID usages, normalized pointer coordinates).
+        .target(name: "RDInput", dependencies: ["RDCore"], swiftSettings: settings),
 
-        // Identity, trust store, authenticated key exchange and the encrypted message channel.
-        .target(name: "RDSecurity", dependencies: ["RDCore", "RDProtocol", "RDTransport"], swiftSettings: swift5),
+        // Protocol abstraction: connection URLs, `RemoteConnection`, TCP byte streams, credentials.
+        .target(name: "RDConnection", dependencies: ["RDCore", "RDInput"], swiftSettings: settings),
 
-        // Video encoder/decoder abstraction + VideoToolbox (H.264/HEVC) and raw implementations.
-        .target(name: "RDCodec", dependencies: ["RDCore", "RDProtocol"], swiftSettings: swift5),
+        // VNC / RFB 3.3–3.8 engine (incl. Apple Remote Desktop auth).
+        .target(name: "RDVNC", dependencies: ["RDCore", "RDInput", "RDConnection", "CZlib"], swiftSettings: settings),
 
-        // Metal renderer. Shaders are shipped as resources and compiled at runtime so the
-        // package builds identically with `swift build` and Xcode.
-        .target(
-            name: "RDRendering",
-            dependencies: ["RDCore", "RDCodec"],
-            resources: [.copy("Shaders")],
-            swiftSettings: swift5
-        ),
+        // Metal renderer. Shaders ship as resources and are compiled at runtime so `swift build`
+        // and Xcode builds behave identically.
+        .target(name: "RDRendering", dependencies: ["RDCore"], resources: [.copy("Shaders")], swiftSettings: settings),
 
-        // Clipboard synchronization (platform pasteboard adapters + sync service).
-        .target(name: "RDClipboard", dependencies: ["RDCore", "RDProtocol"], swiftSettings: swift5),
+        // Clipboard synchronization.
+        .target(name: "RDClipboard", dependencies: ["RDCore", "RDConnection"], swiftSettings: settings),
 
-        // Remote agent: capture, encode, input injection, session server.
-        .target(
-            name: "RDAgent",
-            dependencies: ["RDCore", "RDProtocol", "RDTransport", "RDSecurity", "RDCodec", "RDClipboard"],
-            swiftSettings: swift5
-        ),
-
-        // Client: connection management, decode pipeline, input mapping, persistence.
+        // App logic shared by the macOS and iOS apps: saved connections, sessions, reconnect,
+        // discovery, platform input views.
         .target(
             name: "RDClient",
-            dependencies: ["RDCore", "RDProtocol", "RDTransport", "RDSecurity", "RDCodec", "RDRendering", "RDClipboard"],
-            swiftSettings: swift5
+            dependencies: ["RDCore", "RDInput", "RDConnection", "RDVNC", "RDRendering", "RDClipboard"],
+            swiftSettings: settings
         ),
 
-        // SwiftUI client application (macOS for Phase 1).
-        .executableTarget(name: "ScreenForge", dependencies: ["RDClient"], swiftSettings: swift5),
+        // CLI: connect to a VNC URL, authenticate, measure throughput, save a screenshot.
+        .executableTarget(name: "vnc-probe", dependencies: ["RDVNC", "RDConnection", "RDRendering"], swiftSettings: settings),
 
-        // Agent command-line daemon (macOS for Phase 1).
-        .executableTarget(name: "ScreenForgeAgent", dependencies: ["RDAgent"], swiftSettings: swift5),
-
-        // Stand-alone benchmarks for the encode → decode → render pipeline.
-        .executableTarget(
-            name: "rd-bench",
-            dependencies: ["RDCodec", "RDRendering", "RDAgent"],
-            swiftSettings: swift5
-        ),
-
-        .testTarget(name: "RDProtocolTests", dependencies: ["RDProtocol"], swiftSettings: swift5),
-        .testTarget(name: "RDSecurityTests", dependencies: ["RDSecurity", "RDTransport"], swiftSettings: swift5),
-        .testTarget(name: "RDCodecTests", dependencies: ["RDCodec", "RDAgent"], swiftSettings: swift5),
-        .testTarget(name: "RDRenderingTests", dependencies: ["RDRendering", "RDCodec"], swiftSettings: swift5),
-        .testTarget(name: "RDClientTests", dependencies: ["RDClient"], swiftSettings: swift5),
-        .testTarget(
-            name: "IntegrationTests",
-            dependencies: ["RDClient", "RDAgent", "RDTransport", "RDSecurity"],
-            swiftSettings: swift5
-        ),
+        .testTarget(name: "RDConnectionTests", dependencies: ["RDConnection"], swiftSettings: settings),
+        .testTarget(name: "RDVNCTests", dependencies: ["RDVNC", "RDConnection", "RDInput", "CZlib"], swiftSettings: settings),
+        .testTarget(name: "RDRenderingTests", dependencies: ["RDRendering"], swiftSettings: settings),
+        .testTarget(name: "RDClientTests", dependencies: ["RDClient", "RDVNC", "RDInput", "RDConnection"], swiftSettings: settings),
     ]
 )

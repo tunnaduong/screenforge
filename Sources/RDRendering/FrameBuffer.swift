@@ -1,6 +1,21 @@
+import CoreVideo
 import Foundation
 import os
-import RDCodec
+
+
+/// A complete remote image ready for the GPU (IOSurface-backed, Metal-compatible).
+public struct RenderFrame: @unchecked Sendable {
+    public let pixelBuffer: CVPixelBuffer
+    public let frameID: UInt64
+
+    public init(pixelBuffer: CVPixelBuffer, frameID: UInt64) {
+        self.pixelBuffer = pixelBuffer
+        self.frameID = frameID
+    }
+
+    public var width: Int { CVPixelBufferGetWidth(pixelBuffer) }
+    public var height: Int { CVPixelBufferGetHeight(pixelBuffer) }
+}
 
 /// Single-slot "mailbox" between the decoder and the renderer.
 ///
@@ -9,7 +24,7 @@ import RDCodec
 /// glass-to-glass latency (no queue builds up behind vsync).
 public final class FrameBuffer: @unchecked Sendable {
     private struct State {
-        var frame: DecodedFrame?
+        var frame: RenderFrame?
         var generation: UInt64 = 0
         var overwritten: UInt64 = 0
         var lastConsumedGeneration: UInt64 = 0
@@ -25,7 +40,7 @@ public final class FrameBuffer: @unchecked Sendable {
         callback.withLock { $0 = handler }
     }
 
-    public func push(_ frame: DecodedFrame) {
+    public func push(_ frame: RenderFrame) {
         state.withLock { s in
             if s.generation != s.lastConsumedGeneration, s.frame != nil { s.overwritten += 1 }
             s.frame = frame
@@ -35,7 +50,7 @@ public final class FrameBuffer: @unchecked Sendable {
     }
 
     /// The newest frame and its generation, marking it consumed.
-    public func consume() -> (frame: DecodedFrame, generation: UInt64, isNew: Bool)? {
+    public func consume() -> (frame: RenderFrame, generation: UInt64, isNew: Bool)? {
         state.withLock { s in
             guard let frame = s.frame else { return nil }
             let isNew = s.generation != s.lastConsumedGeneration
@@ -44,7 +59,7 @@ public final class FrameBuffer: @unchecked Sendable {
         }
     }
 
-    public var latest: DecodedFrame? { state.withLock { $0.frame } }
+    public var latest: RenderFrame? { state.withLock { $0.frame } }
 
     /// Frames replaced before the renderer ever drew them.
     public var skippedFrames: UInt64 { state.withLock { $0.overwritten } }

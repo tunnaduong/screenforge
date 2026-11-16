@@ -1,7 +1,7 @@
 import Foundation
 import os
 import RDCore
-import RDProtocol
+import RDConnection
 
 /// Platform pasteboard abstraction (all calls happen on the main queue).
 public protocol PasteboardAdapter: AnyObject {
@@ -54,8 +54,7 @@ public final class ClipboardSyncService: @unchecked Sendable {
     private let queue: DispatchQueue
     private var timer: (any DispatchSourceTimer)?
     private var lastSeenChangeCount: Int
-    private var sequence: UInt64 = 0
-    private var onLocalChange: (@Sendable (ClipboardPayload) -> Void)?
+    private var onLocalChange: (@Sendable (ClipboardData) -> Void)?
     private let log = Log("clipboard")
     private let enabledState = OSAllocatedUnfairLock(initialState: true)
 
@@ -73,7 +72,7 @@ public final class ClipboardSyncService: @unchecked Sendable {
 
     /// Starts watching for local changes. Content present before `start` is not sent
     /// (avoids leaking whatever happened to be on the clipboard when the session began).
-    public func start(onLocalChange: @escaping @Sendable (ClipboardPayload) -> Void) {
+    public func start(onLocalChange: @escaping @Sendable (ClipboardData) -> Void) {
         queue.async { [self] in
             self.onLocalChange = onLocalChange
             lastSeenChangeCount = pasteboard.changeCount
@@ -101,13 +100,12 @@ public final class ClipboardSyncService: @unchecked Sendable {
         guard isEnabled, let onLocalChange else { return }
         let items = pasteboard.readItems(maxBytes: Self.maxPayloadBytes)
         guard !items.isEmpty else { return }
-        sequence += 1
         log.debug("Local clipboard changed (\(items.count) representations, \(items.reduce(0) { $0 + $1.data.count }) bytes)")
-        onLocalChange(ClipboardPayload(sequence: sequence, items: items))
+        onLocalChange(ClipboardData(items: items))
     }
 
     /// Applies clipboard content received from the peer.
-    public func applyRemote(_ payload: ClipboardPayload) {
+    public func applyRemote(_ payload: ClipboardData) {
         guard isEnabled, !payload.items.isEmpty else { return }
         queue.async { [self] in
             lastSeenChangeCount = pasteboard.write(payload.items)

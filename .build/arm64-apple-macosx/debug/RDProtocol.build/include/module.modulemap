@@ -1,3 +1,0 @@
-module RDProtocol {
-    header "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/include/RDProtocol-Swift.h"
-}

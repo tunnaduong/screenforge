@@ -4,7 +4,7 @@ import Foundation
 import Metal
 import MetalKit
 import os
-import RDCodec
+
 import RDCore
 
 public struct RenderStats: Sendable, Equatable {
@@ -18,7 +18,7 @@ public struct RenderStats: Sendable, Equatable {
 /// Draws decoded remote frames with Metal.
 ///
 /// Hot-path properties:
-/// - no per-frame allocations besides the command buffer (textures come from `TexturePool`),
+/// - no per-frame allocations besides the command buffer (textures come from `TextureManager`),
 /// - at most `maxFramesInFlight` command buffers queued (bounded latency and memory),
 /// - newest-frame-wins via `FrameBuffer`, so slow displays never build a queue.
 public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable {
@@ -28,7 +28,7 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
     public let frameBuffer = FrameBuffer()
     private let commandQueue: any MTLCommandQueue
     private let pipeline: RenderPipeline
-    private let texturePool: TexturePool
+    private let textureManager: TextureManager
     private let inflight = DispatchSemaphore(value: MetalRenderer.maxFramesInFlight)
     private let log = Log("renderer")
 
@@ -49,7 +49,7 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
         commandQueue = queue
         commandQueue.label = "RemoteDesktop"
         pipeline = try RenderPipeline(device: device)
-        texturePool = try TexturePool(device: device)
+        textureManager = try TextureManager(device: device)
         super.init()
     }
 
@@ -98,7 +98,7 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
 
     /// Call when the stream resolution changes or on memory pressure.
     public func flushTextureCache() {
-        texturePool.flush()
+        textureManager.flush()
     }
 
     // MARK: MTKViewDelegate
@@ -122,7 +122,7 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
         }
         commandBuffer.label = "RemoteFrame"
         let consumed = frameBuffer.consume()
-        var retained: TexturePool.Planes?
+        var retained: TextureManager.Planes?
         do {
             retained = try encode(frame: consumed?.frame, into: commandBuffer, pass: passDescriptor, drawableSize: view.drawableSize)
         } catch {
@@ -149,11 +149,11 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
     /// Encodes the frame (or a clear if nil) into `commandBuffer`. Returns the textures to retain.
     @discardableResult
     public func encode(
-        frame: DecodedFrame?,
+        frame: RenderFrame?,
         into commandBuffer: any MTLCommandBuffer,
         pass: MTLRenderPassDescriptor,
         drawableSize: CGSize
-    ) throws -> TexturePool.Planes? {
+    ) throws -> TextureManager.Planes? {
         let p = presentation.withLock { $0 }
         pass.colorAttachments[0].loadAction = .clear
         pass.colorAttachments[0].storeAction = .store
@@ -164,7 +164,7 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
         defer { encoder.endEncoding() }
         guard let frame else { return nil }
 
-        let planes = try texturePool.textures(for: frame.pixelBuffer)
+        let planes = try textureManager.textures(for: frame.pixelBuffer)
         let layout = ViewportLayout(
             contentSize: CGSize(width: frame.width, height: frame.height),
             drawableSize: drawableSize,
@@ -191,7 +191,7 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
 
     /// Renders `frame` into a new BGRA texture of `size` and waits for completion.
     /// Returns the texture and GPU time in milliseconds.
-    public func renderOffscreen(frame: DecodedFrame, size: CGSize) throws -> (any MTLTexture, Double) {
+    public func renderOffscreen(frame: RenderFrame, size: CGSize) throws -> (any MTLTexture, Double) {
         let descriptor = MTLTextureDescriptor.texture2DDescriptor(
             pixelFormat: RenderPipeline.colorPixelFormat,
             width: Int(size.width),

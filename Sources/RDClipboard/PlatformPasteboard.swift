@@ -1,5 +1,5 @@
 import Foundation
-import RDProtocol
+import RDConnection
 
 #if os(macOS)
 import AppKit

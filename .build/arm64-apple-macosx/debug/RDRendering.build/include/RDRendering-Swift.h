@@ -309,7 +309,7 @@ typedef unsigned int swift_uint4  __attribute__((__ext_vector_type__(4)));
 /// Hot-path properties:
 /// <ul>
 ///   <li>
-///     no per-frame allocations besides the command buffer (textures come from <code>TexturePool</code>),
+///     no per-frame allocations besides the command buffer (textures come from <code>TextureManager</code>),
 ///   </li>
 ///   <li>
 ///     at most <code>maxFramesInFlight</code> command buffers queued (bounded latency and memory),

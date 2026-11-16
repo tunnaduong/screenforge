@@ -8,7 +8,7 @@ public final class RenderPipeline: @unchecked Sendable {
     public static let colorPixelFormat: MTLPixelFormat = .bgra8Unorm
 
     struct Key: Hashable {
-        let layout: TexturePool.Layout
+        let layout: TextureManager.Layout
         let bicubic: Bool
     }
 
@@ -25,7 +25,7 @@ public final class RenderPipeline: @unchecked Sendable {
             var flag = bicubic
             constants.setConstantValue(&flag, type: .bool, index: 0)
             let vertex = try library.makeFunction(name: "rd_vertex", constantValues: constants)
-            for layout in [TexturePool.Layout.yCbCr, .bgra] {
+            for layout in [TextureManager.Layout.yCbCr, .bgra] {
                 let name = layout == .yCbCr ? "rd_fragment_ycbcr" : "rd_fragment_bgra"
                 let fragment = try library.makeFunction(name: name, constantValues: constants)
                 let descriptor = MTLRenderPipelineDescriptor()
@@ -53,7 +53,7 @@ public final class RenderPipeline: @unchecked Sendable {
         linearSampler = linear
     }
 
-    func state(layout: TexturePool.Layout, bicubic: Bool) -> (any MTLRenderPipelineState)? {
+    func state(layout: TextureManager.Layout, bicubic: Bool) -> (any MTLRenderPipelineState)? {
         states[Key(layout: layout, bicubic: bicubic)]
     }
 
