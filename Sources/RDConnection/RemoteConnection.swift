@@ -119,12 +119,53 @@ public struct ConnectionStats: Sendable, Equatable {
     public init() {}
 }
 
+/// Pointer image sent by the server (RFB Cursor pseudo-encoding).
+public struct RemoteCursor: Sendable, Equatable {
+    public var width: Int
+    public var height: Int
+    public var hotspotX: Int
+    public var hotspotY: Int
+    /// BGRA8, premultiplied. Pixels outside the cursor shape are fully transparent.
+    public var pixels: Data
+
+    public init(width: Int, height: Int, hotspotX: Int, hotspotY: Int, pixels: Data) {
+        self.width = width
+        self.height = height
+        self.hotspotX = hotspotX
+        self.hotspotY = hotspotY
+        self.pixels = pixels
+    }
+
+    /// Builds a cursor from RFB data: pixels in the connection's 32-bit BGRX format plus a 1-bit
+    /// opacity mask (rows padded to whole bytes, most significant bit first).
+    public static func make(width: Int, height: Int, hotspotX: Int, hotspotY: Int, pixels: [UInt8], mask: [UInt8]) -> RemoteCursor {
+        var out = [UInt8](repeating: 0, count: width * height * 4)
+        let maskStride = (width + 7) / 8
+        for y in 0..<height {
+            for x in 0..<width {
+                let bit = (mask[y * maskStride + x / 8] >> UInt8(7 - x % 8)) & 1
+                guard bit == 1 else { continue }
+                let o = (y * width + x) * 4
+                out[o] = pixels[o]
+                out[o + 1] = pixels[o + 1]
+                out[o + 2] = pixels[o + 2]
+                out[o + 3] = 255
+            }
+        }
+        return RemoteCursor(width: width, height: height, hotspotX: hotspotX, hotspotY: hotspotY, pixels: Data(out))
+    }
+}
+
 public enum RemoteConnectionEvent: Sendable, Equatable {
     case desktopName(String)
     case desktopResized(width: Int, height: Int)
     case screensChanged([RemoteScreen])
     case clipboard(ClipboardData)
     case bell
+    /// New pointer image; `nil` means the server hides its pointer.
+    case cursorShape(RemoteCursor?)
+    /// Server-side pointer position, in remote desktop pixels.
+    case cursorPosition(x: Int, y: Int)
     /// The session ended. `nil` = closed by the local user.
     case disconnected(ConnectionError?)
 }

@@ -60,3 +60,10 @@ fragment float4 rd_fragment_bgra(RDVertexOut in [[stage_in]],
                                  sampler s [[sampler(0)]]) {
     return float4(rd_sample(tex, s, in.uv).rgb, 1.0);
 }
+
+/// Pointer overlay: premultiplied BGRA sprite blended over the frame.
+fragment float4 rd_fragment_cursor(RDVertexOut in [[stage_in]],
+                                   texture2d<float> tex [[texture(0)]],
+                                   sampler s [[sampler(0)]]) {
+    return tex.sample(s, in.uv);
+}

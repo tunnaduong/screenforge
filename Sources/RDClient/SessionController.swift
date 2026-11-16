@@ -79,6 +79,8 @@ public final class SessionController: ObservableObject, Identifiable {
     @Published public private(set) var desktopName: String?
     @Published public private(set) var desktopSize: CGSize = .zero
     @Published public private(set) var screens: [RemoteScreen] = []
+    /// True while the remote pointer is drawn over the image (the local pointer is then hidden on macOS).
+    @Published public private(set) var showsCursorOverlay = true
     @Published public private(set) var stats = SessionStats()
     @Published public var scalingMode: ScalingMode { didSet { renderer?.scalingMode = scalingMode } }
     @Published public var clipboardSyncEnabled: Bool { didSet { clipboard?.isEnabled = clipboardSyncEnabled } }
@@ -245,6 +247,13 @@ public final class SessionController: ObservableObject, Identifiable {
                 screens = list
             case let .clipboard(data):
                 clipboard?.applyRemote(data)
+            case let .cursorShape(cursor):
+                renderer?.setCursor(cursor)
+                showsCursorOverlay = cursor != nil
+            case let .cursorPosition(x, y):
+                if desktopSize.width > 0, desktopSize.height > 0 {
+                    renderer?.setCursorPosition(CGPoint(x: CGFloat(x) / desktopSize.width, y: CGFloat(y) / desktopSize.height))
+                }
             case .bell:
                 break
             case let .disconnected(error):
@@ -305,6 +314,15 @@ public final class SessionController: ObservableObject, Identifiable {
 
     public func send(_ input: RemoteInput) {
         guard state == .connected, let connection else { return }
+        // Move the pointer overlay right away; the server's own pointer position follows shortly.
+        switch input {
+        case let .pointerMove(x, y):
+            renderer?.setCursorPosition(CGPoint(x: x, y: y))
+        case let .pointerButton(_, _, x, y):
+            renderer?.setCursorPosition(CGPoint(x: x, y: y))
+        default:
+            break
+        }
         connection.sendInput(input)
     }
 

@@ -66,6 +66,7 @@ final class MetalRendererTests: XCTestCase {
     func testRendersBGRAFrameWithLetterbox() throws {
         guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
         let renderer = try MetalRenderer()
+        renderer.setCursor(nil) // the default pointer would sit on the centre pixel checked below
         let frame = RenderFrame(pixelBuffer: try bgraBuffer(width: 64, height: 32, b: 0, g: 0, r: 255), frameID: 1)
         let (texture, gpuMs) = try renderer.renderOffscreen(frame: frame, size: CGSize(width: 64, height: 64))
         XCTAssertGreaterThanOrEqual(gpuMs, 0)

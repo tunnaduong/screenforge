@@ -1002,6 +1002,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDConnection.swiftmodule"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/sources"
         }
       ],
@@ -2754,10 +2758,14 @@
       "RDCore"
     ],
     "RDRendering" : [
+      "RDConnection",
+      "RDInput",
       "RDCore"
     ],
     "RDRenderingTests" : [
       "RDRendering",
+      "RDConnection",
+      "RDInput",
       "RDCore"
     ],
     "RDVNC" : [

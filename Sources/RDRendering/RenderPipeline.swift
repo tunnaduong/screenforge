@@ -14,6 +14,8 @@ public final class RenderPipeline: @unchecked Sendable {
 
     private let states: [Key: any MTLRenderPipelineState]
     public let linearSampler: any MTLSamplerState
+    /// Alpha-blended pipeline for the remote pointer.
+    let cursorState: any MTLRenderPipelineState
 
     private static let libraryCache = OSAllocatedUnfairLock<[ObjectIdentifier: any MTLLibrary]>(initialState: [:])
 
@@ -40,6 +42,7 @@ public final class RenderPipeline: @unchecked Sendable {
                 }
             }
         }
+        self.cursorState = try Self.makeCursorPipeline(library: library, device: device)
         self.states = states
 
         let sampler = MTLSamplerDescriptor()
@@ -55,6 +58,30 @@ public final class RenderPipeline: @unchecked Sendable {
 
     func state(layout: TextureManager.Layout, bicubic: Bool) -> (any MTLRenderPipelineState)? {
         states[Key(layout: layout, bicubic: bicubic)]
+    }
+
+    private static func makeCursorPipeline(library: any MTLLibrary, device: any MTLDevice) throws -> any MTLRenderPipelineState {
+        let constants = MTLFunctionConstantValues()
+        var flag = false
+        constants.setConstantValue(&flag, type: .bool, index: 0)
+        let descriptor = MTLRenderPipelineDescriptor()
+        descriptor.label = "rd_cursor"
+        descriptor.vertexFunction = try library.makeFunction(name: "rd_vertex", constantValues: constants)
+        descriptor.fragmentFunction = try library.makeFunction(name: "rd_fragment_cursor", constantValues: constants)
+        guard let attachment = descriptor.colorAttachments[0] else { throw RenderError.pipelineCreationFailed("no color attachment") }
+        attachment.pixelFormat = Self.colorPixelFormat
+        attachment.isBlendingEnabled = true
+        attachment.rgbBlendOperation = .add
+        attachment.alphaBlendOperation = .add
+        attachment.sourceRGBBlendFactor = .one
+        attachment.destinationRGBBlendFactor = .oneMinusSourceAlpha
+        attachment.sourceAlphaBlendFactor = .one
+        attachment.destinationAlphaBlendFactor = .oneMinusSourceAlpha
+        do {
+            return try device.makeRenderPipelineState(descriptor: descriptor)
+        } catch {
+            throw RenderError.pipelineCreationFailed("cursor: \(error.localizedDescription)")
+        }
     }
 
     /// Shader sources ship as package resources and are compiled once per device.

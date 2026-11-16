@@ -25,6 +25,16 @@ public final class RemoteDesktopNSView: MetalView {
     override public var acceptsFirstResponder: Bool { true }
     override public func acceptsFirstMouse(for _: NSEvent?) -> Bool { true }
 
+    /// Hides the local pointer over the remote image while the remote pointer is drawn instead.
+    static let invisibleCursor = NSCursor(image: NSImage(size: NSSize(width: 1, height: 1)), hotSpot: .zero)
+
+    override public func resetCursorRects() {
+        super.resetCursorRects()
+        if session?.showsCursorOverlay == true {
+            addCursorRect(bounds, cursor: Self.invisibleCursor)
+        }
+    }
+
     override public func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
         observers.forEach(NotificationCenter.default.removeObserver)
@@ -163,6 +173,7 @@ public struct RemoteDesktopView: NSViewRepresentable {
     public func updateNSView(_ view: RemoteDesktopNSView, context _: Context) {
         view.shortcutPolicy = KeyboardShortcutPolicy(forwardAppShortcuts: forwardAppShortcuts)
         view.requestRedraw()
+        view.window?.invalidateCursorRects(for: view)
     }
 }
 #endif

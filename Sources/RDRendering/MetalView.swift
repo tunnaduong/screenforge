@@ -1,6 +1,11 @@
 import Foundation
 import MetalKit
 import QuartzCore
+#if os(macOS)
+import AppKit
+#else
+import UIKit
+#endif
 
 /// `MTKView` configured for low-latency remote desktop presentation.
 ///
@@ -41,6 +46,16 @@ open class MetalView: MTKView {
         renderer.frameBuffer.setOnNewFrame { [weak self] in
             DispatchQueue.main.async { self?.requestRedraw() }
         }
+        renderer.onNeedsRedraw = { [weak self] in self?.requestRedraw() }
+        renderer.cursorScale = Self.screenScale
+    }
+
+    static var screenScale: CGFloat {
+        #if os(macOS)
+        NSScreen.main?.backingScaleFactor ?? 2
+        #else
+        UIScreen.main.scale
+        #endif
     }
 
     /// Schedules a redraw on the next display refresh.

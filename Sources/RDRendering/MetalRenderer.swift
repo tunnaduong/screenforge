@@ -5,6 +5,7 @@ import Metal
 import MetalKit
 import os
 
+import RDConnection
 import RDCore
 
 public struct RenderStats: Sendable, Equatable {
@@ -37,6 +38,12 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
         var zoom: CGFloat = 1
         var pan: CGPoint = .zero
         var clearColor = MTLClearColor(red: 0.06, green: 0.06, blue: 0.07, alpha: 1)
+        var cursorTexture: (any MTLTexture)?
+        var cursorSize = CGSize.zero
+        var cursorHotspot = CGPoint.zero
+        var cursorPosition: CGPoint? = CGPoint(x: 0.5, y: 0.5)
+        /// Screen pixels per point; the pointer is drawn at its native on-screen size.
+        var cursorScale: CGFloat = 2
     }
 
     private let presentation = OSAllocatedUnfairLock(initialState: Presentation())
@@ -51,6 +58,7 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
         pipeline = try RenderPipeline(device: device)
         textureManager = try TextureManager(device: device)
         super.init()
+        setCursor(Self.defaultArrow())
     }
 
     // MARK: Presentation state (thread-safe)
@@ -99,6 +107,114 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
     /// Call when the stream resolution changes or on memory pressure.
     public func flushTextureCache() {
         textureManager.flush()
+    }
+
+    // MARK: Cursor overlay
+
+    /// Called on the main thread when the overlay changes and the view should redraw.
+    public var onNeedsRedraw: (() -> Void)?
+
+    /// Screen pixels per point. The pointer keeps its native size on screen whatever the remote scale.
+    public var cursorScale: CGFloat {
+        get { presentation.withLock { $0.cursorScale } }
+        set { presentation.withLock { $0.cursorScale = newValue } }
+    }
+
+    /// Whether a pointer image is currently drawn over the remote desktop.
+    public var hasCursorOverlay: Bool { presentation.withLock { $0.cursorTexture != nil } }
+
+    /// Replaces the pointer image. `nil` hides it.
+    public func setCursor(_ cursor: RemoteCursor?) {
+        let texture = cursor.flatMap { Self.makeTexture(device: device, width: $0.width, height: $0.height, bgra: $0.pixels) }
+        presentation.withLock { p in
+            p.cursorTexture = texture
+            p.cursorSize = CGSize(width: cursor?.width ?? 0, height: cursor?.height ?? 0)
+            p.cursorHotspot = CGPoint(x: cursor?.hotspotX ?? 0, y: cursor?.hotspotY ?? 0)
+        }
+        onNeedsRedraw?()
+    }
+
+    /// Moves the pointer. `position` is normalized (0…1) over the remote desktop.
+    public func setCursorPosition(_ position: CGPoint) {
+        presentation.withLock { $0.cursorPosition = position }
+        onNeedsRedraw?()
+    }
+
+    private func drawCursor(encoder: any MTLRenderCommandEncoder, layout: ViewportLayout, presentation p: Presentation) {
+        guard let texture = p.cursorTexture, let position = p.cursorPosition, layout.isValid else { return }
+        let dw = layout.drawableSize.width, dh = layout.drawableSize.height
+        guard dw > 0, dh > 0 else { return }
+        let scale = p.cursorScale
+        let origin = layout.drawablePoint(fromNormalized: position)
+        let left = origin.x - p.cursorHotspot.x * scale
+        let top = origin.y - p.cursorHotspot.y * scale
+        let right = left + p.cursorSize.width * scale
+        let bottom = top + p.cursorSize.height * scale
+        var quad = SIMD4<Float>(
+            Float(left / dw * 2 - 1), Float(1 - bottom / dh * 2),
+            Float(right / dw * 2 - 1), Float(1 - top / dh * 2)
+        )
+        encoder.setRenderPipelineState(pipeline.cursorState)
+        encoder.setVertexBytes(&quad, length: MemoryLayout<SIMD4<Float>>.stride, index: 0)
+        encoder.setFragmentTexture(texture, index: 0)
+        encoder.setFragmentSamplerState(pipeline.linearSampler, index: 0)
+        encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+    }
+
+    static func makeTexture(device: any MTLDevice, width: Int, height: Int, bgra: Data) -> (any MTLTexture)? {
+        guard width > 0, height > 0, bgra.count == width * height * 4 else { return nil }
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width, height: height, mipmapped: false)
+        descriptor.usage = .shaderRead
+        descriptor.storageMode = .shared
+        guard let texture = device.makeTexture(descriptor: descriptor) else { return nil }
+        bgra.withUnsafeBytes { raw in
+            if let base = raw.baseAddress {
+                texture.replace(region: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0, withBytes: base, bytesPerRow: width * 4)
+            }
+        }
+        return texture
+    }
+
+    /// Fallback pointer used until the server sends its own shape. X = black outline, O = white, space = transparent.
+    static let defaultArrowRows: [String] = [
+        "X...........",
+        "XX..........",
+        "XOX.........",
+        "XOOX........",
+        "XOOOX.......",
+        "XOOOOX......",
+        "XOOOOOX.....",
+        "XOOOOOOX....",
+        "XOOOOOOOX...",
+        "XOOOOOOOOX..",
+        "XOOOOOXXXXX.",
+        "XOOXOOX.....",
+        "XOX XOOX....",
+        "XX  XOOX....",
+        "X    XOOX...",
+        "     XOOX...",
+        "      XX....",
+    ]
+
+    static func defaultArrow() -> RemoteCursor {
+        let width = 12, height = defaultArrowRows.count
+        var bgra = [UInt8](repeating: 0, count: width * height * 4)
+        for (y, row) in defaultArrowRows.enumerated() {
+            let chars = Array(row)
+            for x in 0..<width {
+                let c: Character = x < chars.count ? chars[x] : "."
+                let o = (y * width + x) * 4
+                switch c {
+                case "X":
+                    bgra[o + 3] = 255
+                case "O":
+                    bgra[o] = 255; bgra[o + 1] = 255; bgra[o + 2] = 255; bgra[o + 3] = 255
+                default:
+                    break
+                }
+            }
+        }
+        return RemoteCursor(width: width, height: height, hotspotX: 0, hotspotY: 0, pixels: Data(bgra))
     }
 
     // MARK: MTKViewDelegate
@@ -184,6 +300,7 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
         }
         encoder.setFragmentSamplerState(pipeline.linearSampler, index: 0)
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+        drawCursor(encoder: encoder, layout: layout, presentation: p)
         return planes
     }
 

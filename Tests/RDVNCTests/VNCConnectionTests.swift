@@ -8,12 +8,14 @@ final class VNCConnectionTests: XCTestCase {
     let width = 80
     let height = 48
 
-    private func makePair(password: String? = nil, credentials: ConnectionCredentials = .init()) -> (VNCConnection, FakeVNCServer, CapturingSink) {
+    private func makePair(password: String? = nil, credentials: ConnectionCredentials = .init(), depth: Int = 1) -> (VNCConnection, FakeVNCServer, CapturingSink) {
         let (clientStream, serverStream) = MemoryByteStream.pair()
         let server = FakeVNCServer(stream: serverStream, width: width, height: height, password: password)
         let sink = CapturingSink()
         let url = ConnectionURL(kind: .vnc, host: "fake")
-        let connection = VNCConnection(url: url, credentials: credentials, frameSink: sink) { _ in clientStream }
+        var options = VNCOptions()
+        options.pipelineDepth = depth
+        let connection = VNCConnection(url: url, credentials: credentials, frameSink: sink, options: options) { _ in clientStream }
         return (connection, server, sink)
     }
 
@@ -186,6 +188,64 @@ final class VNCConnectionTests: XCTestCase {
         XCTAssertEqual(sink.color(x: 11, y: 10), 0xFF0000)
         XCTAssertEqual(sink.color(x: 10, y: 11), 0xFF0000)
         XCTAssertEqual(sink.color(x: 11, y: 11), 0x0000FF)
+        connection.disconnect()
+    }
+
+    func testPipelinedRequestsAreSentUpFront() async throws {
+        let (connection, server, sink) = makePair(depth: 3)
+        try await connect(connection, server)
+        let second = try await server.readMessage()
+        XCTAssertEqual(second, .updateRequest(incremental: true, x: 0, y: 0, w: width, h: height))
+        let third = try await server.readMessage()
+        XCTAssertEqual(third, .updateRequest(incremental: true, x: 0, y: 0, w: width, h: height))
+
+        server.sendUpdate([.init(x: 0, y: 0, w: width, h: height, encoding: 0, payload: FakeVNCServer.rawPixels(count: width * height, color: 0x112233))])
+        let got = await sink.waitForFrames(1)
+        XCTAssertTrue(got)
+        // Each update replaces the request it consumed, so three stay in flight.
+        let refill = try await server.readMessage()
+        XCTAssertEqual(refill, .updateRequest(incremental: true, x: 0, y: 0, w: width, h: height))
+        connection.disconnect()
+    }
+
+    func testCursorShapeAndPosition() async throws {
+        let (connection, server, _) = makePair()
+        try await connect(connection, server)
+        var events = connection.events.makeAsyncIterator()
+
+        // 2×2 pointer, hotspot (1, 0): opaque blue at (0,0) and (1,1), transparent elsewhere.
+        var payload: [UInt8] = []
+        for _ in 0..<4 { payload += FakeVNCServer.pixel(0x0000FF) }
+        payload += [0b1000_0000, 0b0100_0000]
+        server.sendUpdate([
+            .init(x: 1, y: 0, w: 2, h: 2, encoding: -239, payload: payload),
+            .init(x: 5, y: 6, w: 0, h: 0, encoding: -232, payload: []),
+        ])
+
+        var sawShape = false
+        var cursor: RemoteCursor?
+        var position: (Int, Int)?
+        while !sawShape || position == nil, let e = await events.next() {
+            switch e {
+            case let .cursorShape(c):
+                sawShape = true
+                cursor = c
+            case let .cursorPosition(x, y):
+                position = (x, y)
+            default:
+                break
+            }
+        }
+        XCTAssertTrue(sawShape)
+        XCTAssertEqual(position?.0, 5)
+        XCTAssertEqual(position?.1, 6)
+        let c = try XCTUnwrap(cursor)
+        XCTAssertEqual(c.width, 2)
+        XCTAssertEqual(c.hotspotX, 1)
+        XCTAssertEqual(c.pixels[0], 0xFF)
+        XCTAssertEqual(c.pixels[3], 0xFF, "opaque pixel")
+        XCTAssertEqual(c.pixels[4], 0, "transparent pixel")
+        XCTAssertEqual(c.pixels[7], 0, "transparent pixel")
         connection.disconnect()
     }
 

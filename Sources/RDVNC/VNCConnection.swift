@@ -13,6 +13,8 @@ public struct VNCOptions: Sendable {
     public var jpegQuality = 7
     /// zlib effort 0–9 (lower = less CPU on the server, faster updates).
     public var compressLevel = 1
+    /// Update requests kept in flight. Hides the server round trip between updates.
+    public var pipelineDepth = 4
     public var connectTimeout: TimeInterval = 10
 
     public init() {}
@@ -108,6 +110,9 @@ public final class VNCConnection: RemoteConnection, @unchecked Sendable {
             stream.write(VNCProtocol.setPixelFormat(.bgrx32))
             stream.write(VNCProtocol.setEncodings(options.wireEncodings))
             stream.write(VNCProtocol.framebufferUpdateRequest(incremental: false, width: UInt16(info.width), height: UInt16(info.height)))
+            for _ in 1..<max(options.pipelineDepth, 1) {
+                stream.write(VNCProtocol.framebufferUpdateRequest(incremental: true, width: UInt16(info.width), height: UInt16(info.height)))
+            }
 
             eventContinuation.yield(.desktopName(info.name))
             eventContinuation.yield(.desktopResized(width: info.width, height: info.height))
@@ -283,6 +288,22 @@ public final class VNCConnection: RemoteConnection, @unchecked Sendable {
                     try resize(fb, width: rect.width, height: rect.height)
                     eventContinuation.yield(.screensChanged(screens))
                 }
+            case .cursor:
+                guard rect.width >= 0, rect.height >= 0, rect.width <= 256, rect.height <= 256 else {
+                    throw VNCError.malformed("cursor size")
+                }
+                if rect.width == 0 || rect.height == 0 {
+                    eventContinuation.yield(.cursorShape(nil))
+                } else {
+                    let pixels = try await stream.readBytes(rect.width * rect.height * 4)
+                    let mask = try await stream.readBytes(((rect.width + 7) / 8) * rect.height)
+                    eventContinuation.yield(.cursorShape(RemoteCursor.make(
+                        width: rect.width, height: rect.height,
+                        hotspotX: rect.x, hotspotY: rect.y, pixels: pixels, mask: mask
+                    )))
+                }
+            case .cursorPosition:
+                eventContinuation.yield(.cursorPosition(x: rect.x, y: rect.y))
             case .fence, .continuousUpdates:
                 continue
             default:

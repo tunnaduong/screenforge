@@ -47,6 +47,8 @@ public enum VNCProtocol {
         case extendedDesktopSize = -308
         case fence = -312
         case continuousUpdates = -313
+        case cursorPosition = -232
+        case cursor = -239
 
         public var name: String {
             switch self {
@@ -62,6 +64,8 @@ public enum VNCProtocol {
             case .extendedDesktopSize: "ExtendedDesktopSize"
             case .fence: "Fence"
             case .continuousUpdates: "ContinuousUpdates"
+            case .cursor: "Cursor"
+            case .cursorPosition: "CursorPosition"
             }
         }
     }
@@ -71,6 +75,7 @@ public enum VNCProtocol {
     public static let defaultEncodings: [Encoding] = [
         .tight, .zrle, .copyRect, .hextile, .zlib, .rre, .raw,
         .extendedDesktopSize, .desktopSize, .lastRect, .continuousUpdates, .fence,
+        .cursor, .cursorPosition,
     ]
 
     /// Tight JPEG quality pseudo-encoding (0 = smallest … 9 = best).

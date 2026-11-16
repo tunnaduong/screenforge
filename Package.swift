@@ -44,7 +44,7 @@ let package = Package(
 
         // Metal renderer. Shaders ship as resources and are compiled at runtime so `swift build`
         // and Xcode builds behave identically.
-        .target(name: "RDRendering", dependencies: ["RDCore"], resources: [.copy("Shaders")], swiftSettings: hotPath),
+        .target(name: "RDRendering", dependencies: ["RDCore", "RDConnection"], resources: [.copy("Shaders")], swiftSettings: hotPath),
 
         // Clipboard synchronization.
         .target(name: "RDClipboard", dependencies: ["RDCore", "RDConnection"], swiftSettings: settings),
