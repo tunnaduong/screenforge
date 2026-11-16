@@ -14,6 +14,8 @@ public protocol ByteStream: AnyObject, Sendable {
     func write(_ bytes: [UInt8])
     func close()
     var bytesReceived: UInt64 { get }
+    /// Time spent waiting for data (ns); 0 if not measured.
+    var waitNanos: UInt64 { get }
 }
 
 extension ByteStream {
@@ -28,8 +30,8 @@ public final class MemoryByteStream: ByteStream, @unchecked Sendable {
     private let inboxContinuation: AsyncThrowingStream<[UInt8], any Error>.Continuation
     private var iterator: AsyncThrowingStream<[UInt8], any Error>.AsyncIterator
     private weak var peer: MemoryByteStream?
-    private var buffer: [UInt8] = []
-    private var head = 0
+    private let buffer = ByteBuffer(capacity: 4096)
+    public let waitNanos: UInt64 = 0
     private let closed = OSAllocatedUnfairLock(initialState: false)
     public private(set) var bytesReceived: UInt64 = 0
 
@@ -50,13 +52,9 @@ public final class MemoryByteStream: ByteStream, @unchecked Sendable {
     public func open(timeout _: TimeInterval) async throws {}
 
     private func fill(_ count: Int) async throws {
-        while buffer.count - head < count {
+        while buffer.count < count {
             guard let chunk = try await iterator.next() else { throw ConnectionError.closed }
-            if head > 0 {
-                buffer.removeSubrange(0..<head)
-                head = 0
-            }
-            buffer.append(contentsOf: chunk)
+            buffer.append(chunk)
             bytesReceived += UInt64(chunk.count)
         }
     }
@@ -64,31 +62,32 @@ public final class MemoryByteStream: ByteStream, @unchecked Sendable {
     public func readBytes(_ count: Int) async throws -> [UInt8] {
         guard count > 0 else { return [] }
         try await fill(count)
-        defer { head += count }
-        return Array(buffer[head..<(head + count)])
+        return buffer.read(count)
     }
 
     public func withBytes<R>(_ count: Int, _ body: (UnsafeRawBufferPointer) throws -> R) async throws -> R {
         try await fill(count)
-        defer { head += count }
-        return try buffer.withUnsafeBytes { try body(UnsafeRawBufferPointer(rebasing: $0[head..<(head + count)])) }
+        return try buffer.withBytes(count, body)
     }
 
     public func skip(_ count: Int) async throws {
         try await fill(count)
-        head += count
+        buffer.consume(count)
     }
 
-    public func readUInt8() async throws -> UInt8 { try await readBytes(1)[0] }
+    public func readUInt8() async throws -> UInt8 {
+        try await fill(1)
+        return buffer.u8()
+    }
 
     public func readUInt16() async throws -> UInt16 {
-        let b = try await readBytes(2)
-        return UInt16(b[0]) << 8 | UInt16(b[1])
+        try await fill(2)
+        return buffer.u16()
     }
 
     public func readUInt32() async throws -> UInt32 {
-        let b = try await readBytes(4)
-        return UInt32(b[0]) << 24 | UInt32(b[1]) << 16 | UInt32(b[2]) << 8 | UInt32(b[3])
+        try await fill(4)
+        return buffer.u32()
     }
 
     public func write(_ bytes: [UInt8]) {

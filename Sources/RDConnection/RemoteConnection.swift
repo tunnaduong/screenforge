@@ -103,8 +103,12 @@ public struct RemoteScreen: Sendable, Equatable, Identifiable, Hashable {
 public struct ConnectionStats: Sendable, Equatable {
     public var bytesReceived: UInt64 = 0
     public var framesPresented: UInt64 = 0
-    /// Average decode time of the last update (ms).
+    /// CPU time spent decoding an update, excluding network waits (ms, smoothed).
     public var decodeMs: Double?
+    /// Time spent waiting for update bytes to arrive (ms, smoothed).
+    public var networkMs: Double?
+    /// Rectangles received per encoding since connecting (diagnostics).
+    public var encodingHistogram: [String: Int] = [:]
     /// Time from sending input to receiving the resulting screen update (ms, smoothed).
     public var inputToUpdateMs: Double?
     public var width = 0

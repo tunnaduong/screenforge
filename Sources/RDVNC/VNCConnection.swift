@@ -9,9 +9,17 @@ public struct VNCOptions: Sendable {
     /// Let other viewers stay connected (RFB "shared" flag).
     public var shared = true
     public var encodings = VNCProtocol.defaultEncodings
+    /// Tight JPEG quality 0–9 (higher = better picture, more bandwidth).
+    public var jpegQuality = 7
+    /// zlib effort 0–9 (lower = less CPU on the server, faster updates).
+    public var compressLevel = 1
     public var connectTimeout: TimeInterval = 10
 
     public init() {}
+
+    var wireEncodings: [Int32] {
+        encodings.map(\.rawValue) + [VNCProtocol.jpegQuality(jpegQuality), VNCProtocol.compressLevel(compressLevel)]
+    }
 }
 
 /// VNC (RFB 3.3–3.8) implementation of `RemoteConnection`.
@@ -42,6 +50,7 @@ public final class VNCConnection: RemoteConnection, @unchecked Sendable {
         var stats = ConnectionStats()
         var inputLatency = EWMA(alpha: 0.2)
         var decode = EWMA(alpha: 0.2)
+        var network = EWMA(alpha: 0.2)
         var pendingInputAt: UInt64?
         var closedByUser = false
         var finished = false
@@ -71,6 +80,7 @@ public final class VNCConnection: RemoteConnection, @unchecked Sendable {
             stats.bytesReceived = bytes
             stats.inputToUpdateMs = s.inputLatency.value
             stats.decodeMs = s.decode.value
+            stats.networkMs = s.network.value
             return stats
         }
     }
@@ -96,7 +106,7 @@ public final class VNCConnection: RemoteConnection, @unchecked Sendable {
                 s.stats.height = info.height
             }
             stream.write(VNCProtocol.setPixelFormat(.bgrx32))
-            stream.write(VNCProtocol.setEncodings(options.encodings))
+            stream.write(VNCProtocol.setEncodings(options.wireEncodings))
             stream.write(VNCProtocol.framebufferUpdateRequest(incremental: false, width: UInt16(info.width), height: UInt16(info.height)))
 
             eventContinuation.yield(.desktopName(info.name))
@@ -142,6 +152,14 @@ public final class VNCConnection: RemoteConnection, @unchecked Sendable {
     private func receiveLoop(stream: any ByteStream, framebuffer: VNCFramebuffer) async {
         let decoder = VNCDecoder()
         var frameID: UInt64 = 0
+        /// Server pushes updates by itself (RFB Continuous Updates extension).
+        var continuous = false
+        func requestNext() {
+            guard !continuous else { return }
+            stream.write(VNCProtocol.framebufferUpdateRequest(
+                incremental: true, width: UInt16(framebuffer.width), height: UInt16(framebuffer.height)
+            ))
+        }
         do {
             while !Task.isCancelled {
                 let type = try await stream.readUInt8()
@@ -149,21 +167,31 @@ public final class VNCConnection: RemoteConnection, @unchecked Sendable {
                 case .framebufferUpdate:
                     noteUpdateArrived()
                     let start = MonotonicClock.nowNanos()
-                    let encoding = try await readFramebufferUpdate(stream: stream, framebuffer: framebuffer, decoder: decoder)
+                    let waitBefore = stream.waitNanos
+                    // Pipelining: ask for the next update *before* decoding this one, so the server
+                    // encodes frame N+1 while we decode frame N instead of idling for a round trip.
+                    let sizeBefore = (framebuffer.width, framebuffer.height)
+                    requestNext()
+                    let encodings = try await readFramebufferUpdate(stream: stream, framebuffer: framebuffer, decoder: decoder)
+                    if continuous, sizeBefore != (framebuffer.width, framebuffer.height) {
+                        stream.write(VNCProtocol.enableContinuousUpdates(true, width: UInt16(framebuffer.width), height: UInt16(framebuffer.height)))
+                    } else if sizeBefore != (framebuffer.width, framebuffer.height) {
+                        requestNext()
+                    }
                     if let buffer = framebuffer.publish() {
                         frameID += 1
                         frameSink?.present(buffer, frameID: frameID)
                     }
-                    let elapsed = MonotonicClock.millis(since: start)
+                    let totalNs = MonotonicClock.nowNanos() &- start
+                    let waitNs = min(stream.waitNanos &- waitBefore, totalNs)
                     let presented = frameID
                     shared.withLock { s in
-                        s.decode.add(elapsed)
+                        s.decode.add(Double(totalNs - waitNs) / 1_000_000)
+                        s.network.add(Double(waitNs) / 1_000_000)
                         s.stats.framesPresented = presented
-                        if let encoding { s.stats.encoding = encoding }
+                        for (name, count) in encodings { s.stats.encodingHistogram[name, default: 0] += count }
+                        if let main = encodings.max(by: { $0.value < $1.value })?.key { s.stats.encoding = main }
                     }
-                    stream.write(VNCProtocol.framebufferUpdateRequest(
-                        incremental: true, width: UInt16(framebuffer.width), height: UInt16(framebuffer.height)
-                    ))
 
                 case .setColourMapEntries:
                     // Only sent for palette formats, which we never request; skip it safely.
@@ -183,6 +211,29 @@ public final class VNCConnection: RemoteConnection, @unchecked Sendable {
                         eventContinuation.yield(.clipboard(ClipboardData(text: text)))
                     }
 
+                case .endOfContinuousUpdates:
+                    if continuous {
+                        // Server stopped pushing; fall back to request/response.
+                        continuous = false
+                        requestNext()
+                    } else {
+                        // First one announces support: switch to server push.
+                        continuous = true
+                        stream.write(VNCProtocol.enableContinuousUpdates(true, width: UInt16(framebuffer.width), height: UInt16(framebuffer.height)))
+                        log.info("Continuous updates enabled")
+                    }
+
+                case .fence:
+                    try await stream.skip(3)
+                    let flags = try await stream.readUInt32()
+                    let length = Int(try await stream.readUInt8())
+                    guard length <= 64 else { throw VNCError.malformed("fence length") }
+                    let payload = try await stream.readBytes(length)
+                    if flags & (1 << 31) != 0 {
+                        // Answer immediately; we have no pending work to synchronise with.
+                        stream.write(VNCProtocol.fence(flags: flags & 0x7, payload: payload))
+                    }
+
                 case nil:
                     throw VNCError.malformed("message type \(type)")
                 }
@@ -195,11 +246,11 @@ public final class VNCConnection: RemoteConnection, @unchecked Sendable {
         stream.close()
     }
 
-    /// Returns the name of the last pixel encoding used.
-    private func readFramebufferUpdate(stream: any ByteStream, framebuffer fb: VNCFramebuffer, decoder: VNCDecoder) async throws -> String? {
+    /// Returns the number of rectangles per pixel encoding in this update.
+    private func readFramebufferUpdate(stream: any ByteStream, framebuffer fb: VNCFramebuffer, decoder: VNCDecoder) async throws -> [String: Int] {
         try await stream.skip(1)
         let count = Int(try await stream.readUInt16())
-        var lastEncoding: String?
+        var encodings: [String: Int] = [:]
         for _ in 0..<count {
             let rect = VNCRect(
                 x: Int(try await stream.readUInt16()),
@@ -213,7 +264,7 @@ public final class VNCConnection: RemoteConnection, @unchecked Sendable {
             }
             switch encoding {
             case .lastRect:
-                return lastEncoding
+                return encodings
             case .desktopSize:
                 try resize(fb, width: rect.width, height: rect.height)
             case .extendedDesktopSize:
@@ -232,12 +283,14 @@ public final class VNCConnection: RemoteConnection, @unchecked Sendable {
                     try resize(fb, width: rect.width, height: rect.height)
                     eventContinuation.yield(.screensChanged(screens))
                 }
+            case .fence, .continuousUpdates:
+                continue
             default:
                 try await decoder.decode(encoding, rect: rect, stream: stream, framebuffer: fb)
-                lastEncoding = encoding.name
+                encodings[encoding.name, default: 0] += 1
             }
         }
-        return lastEncoding
+        return encodings
     }
 
     private func resize(_ fb: VNCFramebuffer, width: Int, height: Int) throws {

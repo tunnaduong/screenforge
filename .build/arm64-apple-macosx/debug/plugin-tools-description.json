@@ -449,6 +449,10 @@
       "inputs" : [
         {
           "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/ByteBuffer.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/ByteStream.swift"
         },
         {
@@ -488,6 +492,7 @@
       "moduleName" : "RDConnection",
       "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDConnection.swiftmodule",
       "objects" : [
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDConnection.build/ByteBuffer.swift.o",
         "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDConnection.build/ByteStream.swift.o",
         "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDConnection.build/ConnectionURL.swift.o",
         "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDConnection.build/Credentials.swift.o",
@@ -519,6 +524,7 @@
         "5",
         "-enable-upcoming-feature",
         "ExistentialAny",
+        "-O",
         "-plugin-path",
         "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
         "-sdk",
@@ -555,6 +561,10 @@
       "outputs" : [
         {
           "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDConnection.build/ByteBuffer.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDConnection.build/ByteStream.swift.o"
         },
         {
@@ -580,6 +590,7 @@
       ],
       "prepareForIndexing" : false,
       "sources" : [
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/ByteBuffer.swift",
         "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/ByteStream.swift",
         "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/ConnectionURL.swift",
         "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/Credentials.swift",
@@ -755,6 +766,7 @@
         "5",
         "-enable-upcoming-feature",
         "ExistentialAny",
+        "-O",
         "-plugin-path",
         "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
         "-sdk",
@@ -1030,6 +1042,7 @@
         "5",
         "-enable-upcoming-feature",
         "ExistentialAny",
+        "-O",
         "-plugin-path",
         "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
         "-sdk",
@@ -1310,6 +1323,7 @@
         "5",
         "-enable-upcoming-feature",
         "ExistentialAny",
+        "-O",
         "-plugin-path",
         "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
         "-sdk",
@@ -1402,6 +1416,10 @@
       "inputs" : [
         {
           "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/DecodeBenchmarkTests.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/FakeVNCServer.swift"
         },
         {
@@ -1437,6 +1455,7 @@
       "moduleName" : "RDVNCTests",
       "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDVNCTests.swiftmodule",
       "objects" : [
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDVNCTests.build/DecodeBenchmarkTests.swift.o",
         "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDVNCTests.build/FakeVNCServer.swift.o",
         "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDVNCTests.build/VNCAuthTests.swift.o",
         "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDVNCTests.build/VNCConnectionTests.swift.o"
@@ -1503,6 +1522,10 @@
       "outputs" : [
         {
           "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDVNCTests.build/DecodeBenchmarkTests.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDVNCTests.build/FakeVNCServer.swift.o"
         },
         {
@@ -1520,6 +1543,7 @@
       ],
       "prepareForIndexing" : false,
       "sources" : [
+        "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/DecodeBenchmarkTests.swift",
         "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/FakeVNCServer.swift",
         "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/VNCAuthTests.swift",
         "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/VNCConnectionTests.swift"
@@ -1981,6 +2005,7 @@
       "-package-name",
       "screenforge",
       "-c",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/ByteBuffer.swift",
       "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/ByteStream.swift",
       "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/ConnectionURL.swift",
       "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/Credentials.swift",
@@ -2012,6 +2037,7 @@
       "5",
       "-enable-upcoming-feature",
       "ExistentialAny",
+      "-O",
       "-plugin-path",
       "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
       "-sdk",
@@ -2150,6 +2176,7 @@
       "5",
       "-enable-upcoming-feature",
       "ExistentialAny",
+      "-O",
       "-plugin-path",
       "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
       "-sdk",
@@ -2294,6 +2321,7 @@
       "5",
       "-enable-upcoming-feature",
       "ExistentialAny",
+      "-O",
       "-plugin-path",
       "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
       "-sdk",
@@ -2438,6 +2466,7 @@
       "5",
       "-enable-upcoming-feature",
       "ExistentialAny",
+      "-O",
       "-plugin-path",
       "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
       "-sdk",
@@ -2479,6 +2508,7 @@
       "-package-name",
       "screenforge",
       "-c",
+      "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/DecodeBenchmarkTests.swift",
       "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/FakeVNCServer.swift",
       "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/VNCAuthTests.swift",
       "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/VNCConnectionTests.swift",
@@ -2863,6 +2893,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/ByteBuffer.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDConnection/ByteStream.swift"
         },
         {
@@ -3049,6 +3083,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/DecodeBenchmarkTests.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDVNCTests/FakeVNCServer.swift"
         },
         {
@@ -3118,6 +3156,10 @@
         {
           "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/PlatformPasteboard.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDConnection.build/ByteBuffer.swift.o"
         },
         {
           "kind" : "file",
@@ -3237,6 +3279,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDVNCTests.build/DecodeBenchmarkTests.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDVNCTests.build/FakeVNCServer.swift.o"
         },
         {
@@ -3288,6 +3334,10 @@
         {
           "kind" : "virtual",
           "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDConnection.build/ByteBuffer.swift.o"
         },
         {
           "kind" : "file",

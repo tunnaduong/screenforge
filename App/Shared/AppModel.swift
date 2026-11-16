@@ -48,6 +48,7 @@ final class AppModel: ObservableObject {
             clipboardSync: settings.clipboardSync
         )
         session.autoReconnect = settings.autoReconnect
+        session.pictureQuality = settings.pictureQuality
         let id = session.id
         var savedID = saved?.id
 

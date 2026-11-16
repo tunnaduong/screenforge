@@ -17,10 +17,12 @@ public final class TCPStream: @unchecked Sendable {
     private let ready = OneShot<Void>()
 
     // Read buffer — touched only by the single reader.
-    private var buffer: [UInt8] = []
-    private var head = 0
+    private let buffer = ByteBuffer()
 
     public private(set) var bytesReceived: UInt64 = 0
+    /// Total time the reader spent waiting for the network (ns). Lets callers separate
+    /// network time from decode time.
+    public private(set) var waitNanos: UInt64 = 0
 
     public init(endpoint: NWEndpoint) {
         let tcp = NWProtocolTCP.Options()
@@ -113,32 +115,28 @@ public final class TCPStream: @unchecked Sendable {
 
     // MARK: Reading
 
-    private var available: Int { buffer.count - head }
-
-    /// Ensures at least `count` bytes are buffered.
+    /// Ensures at least `count` bytes are buffered, asking the OS for all missing bytes in one
+    /// receive call (one callback per large rectangle instead of dozens).
     private func fill(_ count: Int) async throws {
-        while available < count {
-            if head > 0, head >= buffer.count / 2 {
-                buffer.removeSubrange(0..<head)
-                head = 0
-            }
-            let want = max(count - available, 64 * 1024)
-            let chunk = try await receive(maximum: min(want, Self.readChunk))
-            buffer.append(contentsOf: chunk)
+        while buffer.count < count {
+            let missing = count - buffer.count
+            let start = MonotonicClock.nowNanos()
+            let chunk = try await receive(minimum: min(missing, Self.readChunk), maximum: max(missing, Self.readChunk))
+            waitNanos &+= MonotonicClock.nowNanos() &- start
+            buffer.append(chunk)
             bytesReceived += UInt64(chunk.count)
         }
     }
 
-    private func receive(maximum: Int) async throws -> Data {
+    private func receive(minimum: Int, maximum: Int) async throws -> Data {
         try await withCheckedThrowingContinuation { cont in
-            connection.receive(minimumIncompleteLength: 1, maximumLength: maximum) { data, _, isComplete, error in
+            connection.receive(minimumIncompleteLength: minimum, maximumLength: maximum) { data, _, isComplete, error in
                 if let error {
                     cont.resume(throwing: ConnectionError.connectionFailed(Self.describe(error)))
                 } else if let data, !data.isEmpty {
                     cont.resume(returning: data)
-                } else if isComplete {
-                    cont.resume(throwing: ConnectionError.closed)
                 } else {
+                    _ = isComplete
                     cont.resume(throwing: ConnectionError.closed)
                 }
             }
@@ -148,41 +146,34 @@ public final class TCPStream: @unchecked Sendable {
     public func readBytes(_ count: Int) async throws -> [UInt8] {
         guard count > 0 else { return [] }
         try await fill(count)
-        defer { head += count }
-        return Array(buffer[head..<(head + count)])
+        return buffer.read(count)
     }
 
     /// Gives temporary access to the next `count` bytes without copying them out of the buffer.
     public func withBytes<R>(_ count: Int, _ body: (UnsafeRawBufferPointer) throws -> R) async throws -> R {
         try await fill(count)
-        defer { head += count }
-        return try buffer.withUnsafeBytes { raw in
-            try body(UnsafeRawBufferPointer(rebasing: raw[head..<(head + count)]))
-        }
+        return try buffer.withBytes(count, body)
     }
 
     public func skip(_ count: Int) async throws {
         guard count > 0 else { return }
         try await fill(count)
-        head += count
+        buffer.consume(count)
     }
 
     public func readUInt8() async throws -> UInt8 {
         try await fill(1)
-        defer { head += 1 }
-        return buffer[head]
+        return buffer.u8()
     }
 
     public func readUInt16() async throws -> UInt16 {
         try await fill(2)
-        defer { head += 2 }
-        return UInt16(buffer[head]) << 8 | UInt16(buffer[head + 1])
+        return buffer.u16()
     }
 
     public func readUInt32() async throws -> UInt32 {
         try await fill(4)
-        defer { head += 4 }
-        return UInt32(buffer[head]) << 24 | UInt32(buffer[head + 1]) << 16 | UInt32(buffer[head + 2]) << 8 | UInt32(buffer[head + 3])
+        return buffer.u32()
     }
 
     public func readInt32() async throws -> Int32 {

@@ -18,6 +18,8 @@ public enum VNCProtocol {
         case setColourMapEntries = 1
         case bell = 2
         case serverCutText = 3
+        case endOfContinuousUpdates = 150
+        case fence = 248
     }
 
     public enum ClientMessage: UInt8 {
@@ -27,6 +29,8 @@ public enum VNCProtocol {
         case keyEvent = 4
         case pointerEvent = 5
         case clientCutText = 6
+        case enableContinuousUpdates = 150
+        case fence = 248
     }
 
     public enum Encoding: Int32, CaseIterable, Sendable {
@@ -35,11 +39,14 @@ public enum VNCProtocol {
         case rre = 2
         case hextile = 5
         case zlib = 6
+        case tight = 7
         case zrle = 16
         // Pseudo-encodings
         case desktopSize = -223
         case lastRect = -224
         case extendedDesktopSize = -308
+        case fence = -312
+        case continuousUpdates = -313
 
         public var name: String {
             switch self {
@@ -48,20 +55,28 @@ public enum VNCProtocol {
             case .rre: "RRE"
             case .hextile: "Hextile"
             case .zlib: "Zlib"
+            case .tight: "Tight"
             case .zrle: "ZRLE"
             case .desktopSize: "DesktopSize"
             case .lastRect: "LastRect"
             case .extendedDesktopSize: "ExtendedDesktopSize"
+            case .fence: "Fence"
+            case .continuousUpdates: "ContinuousUpdates"
             }
         }
     }
 
-    /// Default preference: compressed encodings first (good over Wi-Fi/Tailscale), then
-    /// cheap ones; plus the pseudo-encodings this client understands.
+    /// Default preference: Tight (JPEG for photos/video, zlib for UI) first, then ZRLE and the
+    /// cheaper ones; plus the pseudo-encodings this client understands.
     public static let defaultEncodings: [Encoding] = [
-        .zrle, .hextile, .zlib, .rre, .copyRect, .raw,
-        .extendedDesktopSize, .desktopSize, .lastRect,
+        .tight, .zrle, .copyRect, .hextile, .zlib, .rre, .raw,
+        .extendedDesktopSize, .desktopSize, .lastRect, .continuousUpdates, .fence,
     ]
+
+    /// Tight JPEG quality pseudo-encoding (0 = smallest … 9 = best).
+    public static func jpegQuality(_ level: Int) -> Int32 { -32 + Int32(min(max(level, 0), 9)) }
+    /// Tight/zlib compression level pseudo-encoding (0 = fastest … 9 = smallest).
+    public static func compressLevel(_ level: Int) -> Int32 { -256 + Int32(min(max(level, 0), 9)) }
 
     // MARK: Pixel format
 
@@ -125,11 +140,24 @@ public enum VNCProtocol {
         [ClientMessage.setPixelFormat.rawValue, 0, 0, 0] + format.bytes
     }
 
-    public static func setEncodings(_ encodings: [Encoding]) -> [UInt8] {
+    public static func setEncodings(_ encodings: [Int32]) -> [UInt8] {
         var out: [UInt8] = [ClientMessage.setEncodings.rawValue, 0]
         out.append(be16: UInt16(encodings.count))
-        for e in encodings { out.append(be32: UInt32(bitPattern: e.rawValue)) }
+        for e in encodings { out.append(be32: UInt32(bitPattern: e)) }
         return out
+    }
+
+    public static func enableContinuousUpdates(_ enable: Bool, width: UInt16, height: UInt16) -> [UInt8] {
+        var out: [UInt8] = [ClientMessage.enableContinuousUpdates.rawValue, enable ? 1 : 0]
+        out.append(be16: 0); out.append(be16: 0); out.append(be16: width); out.append(be16: height)
+        return out
+    }
+
+    public static func fence(flags: UInt32, payload: [UInt8]) -> [UInt8] {
+        var out: [UInt8] = [ClientMessage.fence.rawValue, 0, 0, 0]
+        out.append(be32: flags)
+        out.append(UInt8(min(payload.count, 64)))
+        return out + payload.prefix(64)
     }
 
     public static func framebufferUpdateRequest(incremental: Bool, x: UInt16 = 0, y: UInt16 = 0, width: UInt16, height: UInt16) -> [UInt8] {

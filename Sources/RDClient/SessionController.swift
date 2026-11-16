@@ -19,10 +19,18 @@ final class RendererFrameSink: FrameSink, @unchecked Sendable {
 
 /// Creates protocol implementations. New protocols (RDP, SSH, screenforge://) plug in here.
 public enum ConnectionFactory {
-    public static func make(url: ConnectionURL, credentials: ConnectionCredentials, sink: any FrameSink) throws -> any RemoteConnection {
+    public static func make(
+        url: ConnectionURL,
+        credentials: ConnectionCredentials,
+        sink: any FrameSink,
+        quality: PictureQuality = .balanced
+    ) throws -> any RemoteConnection {
         switch url.kind {
         case .vnc:
-            return VNCConnection(url: url, credentials: credentials, frameSink: sink)
+            var options = VNCOptions()
+            options.jpegQuality = quality.jpegQuality
+            options.compressLevel = quality.compressLevel
+            return VNCConnection(url: url, credentials: credentials, frameSink: sink, options: options)
         case .rdp, .ssh, .screenforge:
             throw ConnectionError.unsupportedProtocol(url.kind)
         }
@@ -35,6 +43,8 @@ public struct SessionStats: Equatable, Sendable {
     public var latencyMs: Double?
     public var bandwidthMbps: Double = 0
     public var decodeMs: Double?
+    /// Time spent waiting for update data from the network.
+    public var networkMs: Double?
     public var renderMs: Double?
     public var width = 0
     public var height = 0
@@ -76,6 +86,8 @@ public final class SessionController: ObservableObject, Identifiable {
     @Published public private(set) var latchedModifiers: ModifierFlags = []
 
     public var autoReconnect = true
+    /// Applied on the next (re)connection.
+    public var pictureQuality: PictureQuality = .balanced
     /// Called after a successful login with credentials the user typed (to offer saving them).
     public var onCredentialsAccepted: ((ConnectionCredentials) -> Void)?
     public var onConnected: (() -> Void)?
@@ -205,7 +217,7 @@ public final class SessionController: ObservableObject, Identifiable {
         guard let sink else { return .failed(.connectionFailed("No renderer")) }
         let connection: any RemoteConnection
         do {
-            connection = try ConnectionFactory.make(url: url, credentials: credentials, sink: sink)
+            connection = try ConnectionFactory.make(url: url, credentials: credentials, sink: sink, quality: pictureQuality)
             self.connection = connection
             try await connection.connect()
         } catch {
@@ -278,6 +290,7 @@ public final class SessionController: ObservableObject, Identifiable {
         s.bandwidthMbps = Double(c.bytesReceived &- lastBytes) * 8 / 1_000_000
         s.latencyMs = c.inputToUpdateMs
         s.decodeMs = c.decodeMs
+        s.networkMs = c.networkMs
         s.renderMs = r?.gpuMs
         s.width = c.width
         s.height = c.height

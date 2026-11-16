@@ -315,6 +315,7 @@ struct PerformanceHUD: View {
             row("FPS", String(format: "%.0f", stats.fps))
             row("Latency", stats.latencyMs.map { String(format: "%.0f ms", $0) } ?? "—")
             row("Bandwidth", String(format: "%.1f Mbps", stats.bandwidthMbps))
+            row("Network", stats.networkMs.map { String(format: "%.1f ms", $0) } ?? "—")
             row("Decode", stats.decodeMs.map { String(format: "%.1f ms", $0) } ?? "—")
             row("Metal render", stats.renderMs.map { String(format: "%.2f ms", $0) } ?? "—")
             row("Resolution", "\(stats.width)×\(stats.height)")

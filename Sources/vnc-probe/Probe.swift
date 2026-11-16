@@ -128,7 +128,9 @@ struct Probe {
         print(String(format: "Frames: %d in %.1fs (%.1f updates/s) · first frame %.0f ms · %.2f MB received (%.2f Mbps)",
                      sink.count, seconds, Double(sink.count) / seconds, firstFrameMs ?? -1,
                      Double(stats.bytesReceived) / 1_048_576, Double(stats.bytesReceived) * 8 / seconds / 1_000_000))
-        print(String(format: "Decode avg: %.2f ms · encoding: %@", stats.decodeMs ?? 0, stats.encoding))
+        print(String(format: "Per update: decode %.2f ms (CPU) · network wait %.2f ms · input→update %.0f ms",
+                     stats.decodeMs ?? 0, stats.networkMs ?? 0, stats.inputToUpdateMs ?? -1))
+        print("Encodings used: " + stats.encodingHistogram.sorted { $0.value > $1.value }.map { "\($0.key)×\($0.value)" }.joined(separator: ", "))
 
         if useMetal, let last = sink.last {
             do {

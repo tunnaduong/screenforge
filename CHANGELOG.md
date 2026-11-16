@@ -2,6 +2,20 @@
 
 ## [Unreleased] — 0.1.0
 
+### Performance
+- Hot path (network buffer, decoders, renderer) is always compiled with optimization, even in Debug.
+- ZRLE decoder rewritten on raw pointers with reused inflate buffers, decompressing straight from the
+  socket buffer: full 1920×1080 frame in ~6 ms (was ~190 ms per update in Debug).
+- Tight encoding with JPEG (~7.5 ms per 1080p frame), plus quality/compression pseudo-encodings and
+  a Picture Quality setting.
+- Update requests are pipelined (sent when an update arrives, not after decoding it).
+- RFB Continuous Updates + Fence: servers that support them push frames without round trips.
+- HUD separates network wait from decode CPU time; `vnc-probe` prints the encodings used.
+
+### Input
+- Two-finger swipe scrolls in all four directions with momentum and axis locking; it no longer
+  conflicts with pinch-to-zoom. Pinch zooms around the fingers; three-finger drag pans when zoomed.
+
 ### Added
 - VNC client engine (RFB 3.3–3.8, Apple 3.889) with None, VNC password and Apple Remote Desktop authentication.
 - ZRLE, Hextile, Zlib, RRE, CopyRect and Raw encodings; DesktopSize / ExtendedDesktopSize / LastRect.

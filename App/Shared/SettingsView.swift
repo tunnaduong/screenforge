@@ -12,6 +12,9 @@ struct SettingsView: View {
         Form {
             Section("General") {
                 Toggle("Reconnect automatically", isOn: $settings.autoReconnect)
+                Picker("Picture quality", selection: $settings.pictureQuality) {
+                    ForEach(PictureQuality.allCases) { Text($0.title).tag($0) }
+                }
                 Picker("Default scaling", selection: $settings.defaultScalingMode) {
                     ForEach(ScalingMode.allCases) { Text($0.title).tag($0) }
                 }

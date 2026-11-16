@@ -13,6 +13,8 @@ final class FakeVNCServer: @unchecked Sendable {
         case key(down: Bool, keysym: UInt32)
         case pointer(mask: UInt8, x: Int, y: Int)
         case cutText(String)
+        case enableContinuous(Bool, w: Int, h: Int)
+        case fence(flags: UInt32, payload: [UInt8])
     }
 
     let stream: MemoryByteStream
@@ -87,6 +89,15 @@ final class FakeVNCServer: @unchecked Sendable {
             _ = try await stream.readBytes(3)
             let n = Int(try await stream.readUInt32())
             return .cutText(String(bytes: try await stream.readBytes(n), encoding: .isoLatin1) ?? "")
+        case 150:
+            let enable = try await stream.readUInt8() != 0
+            _ = try await stream.readBytes(4)
+            return .enableContinuous(enable, w: Int(try await stream.readUInt16()), h: Int(try await stream.readUInt16()))
+        case 248:
+            _ = try await stream.readBytes(3)
+            let flags = try await stream.readUInt32()
+            let n = Int(try await stream.readUInt8())
+            return .fence(flags: flags, payload: try await stream.readBytes(n))
         default:
             throw VNCError.malformed("unknown client message \(type)")
         }

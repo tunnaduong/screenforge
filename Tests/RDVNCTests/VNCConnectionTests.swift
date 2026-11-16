@@ -25,7 +25,7 @@ final class VNCConnectionTests: XCTestCase {
         guard case let .setPixelFormat(format) = try await server.readMessage() else { return XCTFail("expected SetPixelFormat") }
         XCTAssertEqual(format, VNCProtocol.PixelFormat.bgrx32.bytes)
         guard case let .setEncodings(encodings) = try await server.readMessage() else { return XCTFail("expected SetEncodings") }
-        XCTAssertEqual(encodings.first, VNCProtocol.Encoding.zrle.rawValue)
+        XCTAssertEqual(encodings.first, VNCProtocol.Encoding.tight.rawValue)
         XCTAssertTrue(encodings.contains(VNCProtocol.Encoding.desktopSize.rawValue))
         let request = try await server.readMessage()
         XCTAssertEqual(request, .updateRequest(incremental: false, x: 0, y: 0, w: width, h: height))
@@ -124,7 +124,12 @@ final class VNCConnectionTests: XCTestCase {
         XCTAssertTrue(collected.contains(.desktopName("Fake Desktop")))
         XCTAssertTrue(collected.contains(.clipboard(ClipboardData(text: "from server"))))
         XCTAssertTrue(collected.contains(.desktopResized(width: 120, height: 60)))
-        let afterResize = try await server.readMessage()
+        // Requests are pipelined (sent when an update header arrives), so a request for the old size
+        // may precede the one for the new size.
+        var afterResize = try await server.readMessage()
+        while afterResize == .updateRequest(incremental: true, x: 0, y: 0, w: width, h: height) {
+            afterResize = try await server.readMessage()
+        }
         XCTAssertEqual(afterResize, .updateRequest(incremental: true, x: 0, y: 0, w: 120, h: 60))
 
         // 7. Server disconnect surfaces as a retryable error.
@@ -132,6 +137,56 @@ final class VNCConnectionTests: XCTestCase {
         var ended: RemoteConnectionEvent?
         while let e = await events.next() { ended = e }
         XCTAssertEqual(ended, .disconnected(.closed))
+    }
+
+    func testContinuousUpdatesAndFence() async throws {
+        let (connection, server, sink) = makePair()
+        try await connect(connection, server)
+        // Server announces Continuous Updates support.
+        server.stream.write([150])
+        let enable = try await server.readMessage()
+        XCTAssertEqual(enable, .enableContinuous(true, w: width, h: height))
+
+        // Fence request must be echoed with the request bit cleared.
+        var fence: [UInt8] = [248, 0, 0, 0]
+        fence.append(be32: 0x8000_0003)
+        fence += [2, 0xAB, 0xCD]
+        server.stream.write(fence)
+        let reply = try await server.readMessage()
+        XCTAssertEqual(reply, .fence(flags: 0x3, payload: [0xAB, 0xCD]))
+
+        // Pushed updates are rendered without the client sending more requests.
+        for color: UInt32 in [0x010101, 0x020202] {
+            server.sendUpdate([.init(x: 0, y: 0, w: 1, h: 1, encoding: 0, payload: FakeVNCServer.rawPixels(count: 1, color: color))])
+        }
+        let gotFrames = await sink.waitForFrames(2)
+        XCTAssertTrue(gotFrames)
+        XCTAssertEqual(sink.color(x: 0, y: 0), 0x020202)
+        connection.sendInput(.pointerMove(x: 0, y: 0))
+        let next = try await server.readMessage()
+        XCTAssertEqual(next, .pointer(mask: 0, x: 0, y: 0), "no update requests while continuous updates are on")
+        connection.disconnect()
+    }
+
+    func testTightFillAndPalette() async throws {
+        let (connection, server, sink) = makePair()
+        try await connect(connection, server)
+        // Fill: control 0x80, TPIXEL in R,G,B order.
+        var palette: [UInt8] = [0x40, 0x01, 1] // basic, explicit filter=palette, 2 colours
+        palette += [0xFF, 0x00, 0x00, 0x00, 0x00, 0xFF] // red, blue
+        palette += [0b1000_0000, 0b0100_0000] // 2×2 tile → 1 bpp rows (below 12 bytes: uncompressed)
+        server.sendUpdate([
+            .init(x: 0, y: 0, w: 8, h: 8, encoding: 7, payload: [0x80, 0x12, 0x34, 0x56]),
+            .init(x: 10, y: 10, w: 2, h: 2, encoding: 7, payload: palette),
+        ])
+        let got = await sink.waitForFrames(1)
+        XCTAssertTrue(got)
+        XCTAssertEqual(sink.color(x: 3, y: 3), 0x123456)
+        XCTAssertEqual(sink.color(x: 10, y: 10), 0x0000FF)
+        XCTAssertEqual(sink.color(x: 11, y: 10), 0xFF0000)
+        XCTAssertEqual(sink.color(x: 10, y: 11), 0xFF0000)
+        XCTAssertEqual(sink.color(x: 11, y: 11), 0x0000FF)
+        connection.disconnect()
     }
 
     func testVNCPasswordAuthentication() async throws {
