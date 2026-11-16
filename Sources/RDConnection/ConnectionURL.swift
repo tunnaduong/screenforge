@@ -30,7 +30,7 @@ public enum RemoteProtocolKind: String, Codable, CaseIterable, Sendable, Identif
     }
 
     /// Whether this build can connect with this protocol.
-    public var isAvailable: Bool { self == .vnc }
+    public var isAvailable: Bool { self == .vnc || self == .screenforge }
 }
 
 public enum ConnectionURLError: Error, LocalizedError, Equatable {

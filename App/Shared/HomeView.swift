@@ -149,7 +149,7 @@ struct QuickConnectCard: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
             HStack(spacing: 10) {
-                TextField("vnc://, rdp://, ssh://", text: $text)
+                TextField("vnc://, screenforge://, rdp://", text: $text)
                     .textFieldStyle(.roundedBorder)
                     .font(.body.monospaced())
                     .focused($focused)
@@ -239,7 +239,9 @@ struct NearbyRow: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading) {
                 Text(server.name).font(.body.weight(.medium))
-                Text("VNC • Screen Sharing").font(.caption).foregroundStyle(.secondary)
+                Text(server.kind == .screenforge ? "ScreenForge agent • H.264/HEVC" : "VNC • Screen Sharing")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
             Spacer()
             if resolving { ProgressView().controlSize(.small) }

@@ -32,6 +32,7 @@
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_rfb._tcp</string>
+		<string>_screenforge._tcp</string>
 	</array>
 </dict>
 </plist>

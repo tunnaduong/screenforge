@@ -6,6 +6,8 @@ import RDConnection
 import RDCore
 import RDInput
 import RDRendering
+import RDSecurity
+import RDSession
 import RDVNC
 
 /// Bridges connection frames into the renderer's mailbox.
@@ -23,7 +25,8 @@ public enum ConnectionFactory {
         url: ConnectionURL,
         credentials: ConnectionCredentials,
         sink: any FrameSink,
-        quality: PictureQuality = .balanced
+        quality: PictureQuality = .balanced,
+        pairing: @escaping PairingConfirmation = { _ in false }
     ) throws -> any RemoteConnection {
         switch url.kind {
         case .vnc:
@@ -31,7 +34,13 @@ public enum ConnectionFactory {
             options.jpegQuality = quality.jpegQuality
             options.compressLevel = quality.compressLevel
             return VNCConnection(url: url, credentials: credentials, frameSink: sink, options: options)
-        case .rdp, .ssh, .screenforge:
+        case .screenforge:
+            let (identity, trust) = try ScreenForgeClientIdentity.current()
+            return ScreenForgeConnection(
+                url: url, identity: identity, trustStore: trust, frameSink: sink,
+                options: ScreenForgeOptions(), confirmPairing: pairing
+            )
+        case .rdp, .ssh:
             throw ConnectionError.unsupportedProtocol(url.kind)
         }
     }
@@ -81,6 +90,10 @@ public final class SessionController: ObservableObject, Identifiable {
     @Published public private(set) var screens: [RemoteScreen] = []
     /// True while the remote pointer is drawn over the image (the local pointer is then hidden on macOS).
     @Published public private(set) var showsCursorOverlay = true
+    /// Set while a ScreenForge computer waits for the user to confirm its pairing code.
+    @Published public private(set) var pendingPairing: PairingRequest?
+    private var pairingContinuation: CheckedContinuation<Bool, Never>?
+
     @Published public private(set) var stats = SessionStats()
     @Published public var scalingMode: ScalingMode { didSet { renderer?.scalingMode = scalingMode } }
     @Published public var clipboardSyncEnabled: Bool { didSet { clipboard?.isEnabled = clipboardSyncEnabled } }
@@ -151,7 +164,24 @@ public final class SessionController: ObservableObject, Identifiable {
         }
     }
 
+    /// Called by the connection while a new ScreenForge computer waits for approval.
+    func confirmPairing(_ request: PairingRequest) async -> Bool {
+        await withCheckedContinuation { continuation in
+            pairingContinuation?.resume(returning: false)
+            pairingContinuation = continuation
+            pendingPairing = request
+        }
+    }
+
+    /// The user's answer to the pairing code.
+    public func resolvePairing(_ approved: Bool) {
+        pendingPairing = nil
+        pairingContinuation?.resume(returning: approved)
+        pairingContinuation = nil
+    }
+
     public func disconnect() {
+        resolvePairing(false)
         runTask?.cancel()
         runTask = nil
         connection?.sendInput(.releaseAll)
@@ -191,7 +221,7 @@ public final class SessionController: ObservableObject, Identifiable {
                     state = .needsCredentials(requirement, message: nil)
                     return
                 }
-                if case let .authenticationFailed(reason) = error {
+                if url.kind == .vnc, case let .authenticationFailed(reason) = error {
                     state = .needsCredentials(credentials.username == nil ? .password : .usernameAndPassword, message: reason)
                     return
                 }
@@ -219,7 +249,9 @@ public final class SessionController: ObservableObject, Identifiable {
         guard let sink else { return .failed(.connectionFailed("No renderer")) }
         let connection: any RemoteConnection
         do {
-            connection = try ConnectionFactory.make(url: url, credentials: credentials, sink: sink, quality: pictureQuality)
+            connection = try ConnectionFactory.make(url: url, credentials: credentials, sink: sink, quality: pictureQuality) { [weak self] request in
+                await self?.confirmPairing(request) ?? false
+            }
             self.connection = connection
             try await connection.connect()
         } catch {

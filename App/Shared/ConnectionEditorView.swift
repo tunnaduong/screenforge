@@ -26,8 +26,8 @@ struct ConnectionEditorView: View {
                 Section {
                     TextField("Name", text: $name, prompt: Text("MacBook Pro"))
                     Picker("Protocol", selection: $kind) {
-                        ForEach(RemoteProtocolKind.allCases.filter { $0 != .screenforge }) { k in
-                            Text(k.isAvailable ? k.displayName : "\(k.displayName) (coming soon)").tag(k)
+                        ForEach(RemoteProtocolKind.allCases) { k in
+                            Text(Self.label(for: k)).tag(k)
                         }
                     }
                     TextField("Host", text: $host, prompt: Text("100.64.12.34"))
@@ -75,6 +75,13 @@ struct ConnectionEditorView: View {
         .frame(minWidth: 420, minHeight: 460)
         #endif
         .onAppear(perform: load)
+    }
+
+    static func label(for kind: RemoteProtocolKind) -> String {
+        switch kind {
+        case .screenforge: "ScreenForge (H.264/HEVC, needs agent)"
+        default: kind.isAvailable ? kind.displayName : "\(kind.displayName) (coming soon)"
+        }
     }
 
     private func load() {

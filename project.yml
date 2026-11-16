@@ -40,7 +40,7 @@ targets:
     info:
       path: App/iOS/Info.plist
       properties:
-        NSBonjourServices: [_rfb._tcp]
+        NSBonjourServices: [_rfb._tcp, _screenforge._tcp]
         CFBundleURLTypes:
           - CFBundleURLName: dev.screenforge.vnc
             CFBundleURLSchemes: [vnc]
@@ -68,7 +68,7 @@ targets:
     info:
       path: App/macOS/Info.plist
       properties:
-        NSBonjourServices: [_rfb._tcp]
+        NSBonjourServices: [_rfb._tcp, _screenforge._tcp]
         CFBundleURLTypes:
           - CFBundleURLName: dev.screenforge.vnc
             CFBundleURLSchemes: [vnc]

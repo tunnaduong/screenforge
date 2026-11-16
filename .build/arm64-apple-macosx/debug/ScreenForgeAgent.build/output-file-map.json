@@ -2,11 +2,11 @@
   "": {
     "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/master.swiftdeps"
   },
-  "/Users/tunnaduong/dev/ScreenForge/Sources/ScreenForgeAgent/main.swift": {
-    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/main.d",
-    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/main.swift.o",
-    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/main~partial.swiftmodule",
-    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/main.swiftdeps",
-    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/main.dia"
+  "/Users/tunnaduong/dev/ScreenForge/Sources/ScreenForgeAgent/AgentMain.swift": {
+    "dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/AgentMain.d",
+    "object": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/AgentMain.swift.o",
+    "swiftmodule": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/AgentMain~partial.swiftmodule",
+    "swift-dependencies": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/AgentMain.swiftdeps",
+    "diagnostics": "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/AgentMain.dia"
   }
 }

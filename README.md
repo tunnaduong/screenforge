@@ -14,7 +14,7 @@ iPhone / iPad / Mac ──► LAN or Tailscale ──► Remote computer (VNC se
 
 | | |
 |---|---|
-| **Protocols** | VNC / RFB 3.3–3.8 (incl. Apple's 3.889). RDP & SSH: planned (Phase 4) |
+| **Protocols** | VNC / RFB 3.3–3.8 (incl. Apple's 3.889), ScreenForge agent (H.264/HEVC). RDP & SSH: planned |
 | **Auth** | None, VNC password, **Apple Remote Desktop** (macOS user name + password) |
 | **Encodings** | ZRLE, Hextile, Zlib, RRE, CopyRect, Raw, DesktopSize, ExtendedDesktopSize, LastRect |
 | **Rendering** | Metal: zero-copy IOSurface textures, dirty-rectangle updates, GPU scaling (Fit / Fill / 1:1), pinch zoom & pan, bicubic magnification |
@@ -29,6 +29,21 @@ iPhone / iPad / Mac ──► LAN or Tailscale ──► Remote computer (VNC se
 1. On the remote Mac: **System Settings → General → Sharing → Screen Sharing** (on).
 2. Install Tailscale on both devices (or be on the same network).
 3. In ScreenForge enter `vnc://<user>@<100.x.x.x>` and sign in with that Mac's user name and password.
+
+### Smooth video with the ScreenForge agent (Mac, optional)
+VNC sends lossless pixels, which gets slow on full-screen video over Wi-Fi or Tailscale. For Screens-like
+smoothness, run the small agent on the Mac. It streams **H.264/HEVC** from the hardware encoder and
+adapts bitrate to the network:
+
+```sh
+swift run -c release screenforge-agent            # on the Mac you want to control
+```
+
+Grant **Screen Recording** and **Accessibility** to the app that runs it (e.g. Terminal), then connect from
+ScreenForge to `screenforge://<mac-address>` (port 7390). The first time, the same 6-digit code appears on
+both sides: approve it in the agent's terminal and tap **Codes Match** on the device. The session is
+mutually authenticated (Ed25519) and encrypted (ChaCha20-Poly1305). Agents also show up under
+**On This Network** automatically.
 
 ### Windows / Linux / Raspberry Pi
 Run any VNC server (TigerVNC, RealVNC Server, x11vnc, wayvnc, Raspberry Pi OS's built-in VNC) and connect with `vnc://host:5900`.

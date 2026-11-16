@@ -52,6 +52,20 @@ struct SessionView: View {
         .sheet(isPresented: $showInfo) {
             ConnectionInfoView(session: session)
         }
+        .alert(
+            "Pair with \(session.pendingPairing?.name ?? session.title)?",
+            isPresented: Binding(
+                get: { session.pendingPairing != nil },
+                set: { if !$0, session.pendingPairing != nil { session.resolvePairing(false) } }
+            )
+        ) {
+            Button("Cancel", role: .cancel) { session.resolvePairing(false) }
+            Button("Codes Match") { session.resolvePairing(true) }
+        } message: {
+            if let pairing = session.pendingPairing {
+                Text("Check that the agent on the computer shows the same code, then approve it there too.\n\n\(pairing.code)\n\nFingerprint \(pairing.fingerprint)")
+            }
+        }
         .onChange(of: settings.clipboardSync) { _, enabled in session.clipboardSyncEnabled = enabled }
     }
 

@@ -34,6 +34,190 @@
 
   ],
   "swiftCommands" : {
+    "C.RDAgent-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/sources",
+      "importPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AdaptiveBitrate.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentServer.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentSession.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentSupport.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/FrameSource.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/InputInjector.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/ScreenCaptureSource.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDInput.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDProtocol.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDTransport.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSecurity.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCodec.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RDAgent",
+      "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDAgent.swiftmodule",
+      "objects" : [
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AdaptiveBitrate.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentServer.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentSession.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentSupport.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/FrameSource.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/InputInjector.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/ScreenCaptureSource.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/include/RDAgent-Swift.h",
+        "-swift-version",
+        "5",
+        "-enable-upcoming-feature",
+        "ExistentialAny",
+        "-O",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "screenforge"
+      ],
+      "outputFileMapPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AdaptiveBitrate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentServer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentSession.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentSupport.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/FrameSource.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/InputInjector.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/ScreenCaptureSource.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDAgent.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AdaptiveBitrate.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentServer.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentSession.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentSupport.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/FrameSource.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/InputInjector.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/ScreenCaptureSource.swift"
+      ],
+      "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build",
+      "wholeModuleOptimization" : false
+    },
     "C.RDClient-arm64-apple-macosx26.0-debug.module" : {
       "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
       "fileList" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/sources",
@@ -85,11 +269,23 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSession.swiftmodule"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDRendering.swiftmodule"
         },
         {
           "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDClipboard.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSecurity.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDTransport.swiftmodule"
         },
         {
           "kind" : "file",
@@ -440,6 +636,154 @@
         "/Users/tunnaduong/dev/ScreenForge/Sources/RDClipboard/PlatformPasteboard.swift"
       ],
       "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RDCodec-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/sources",
+      "importPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/RawCodec.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/TestPattern.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoCodecs.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoToolboxDecoder.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoToolboxEncoder.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDProtocol.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RDCodec",
+      "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCodec.swiftmodule",
+      "objects" : [
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/RawCodec.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/TestPattern.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoCodecs.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoToolboxDecoder.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoToolboxEncoder.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/include/RDCodec-Swift.h",
+        "-swift-version",
+        "5",
+        "-enable-upcoming-feature",
+        "ExistentialAny",
+        "-O",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "screenforge"
+      ],
+      "outputFileMapPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/RawCodec.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/TestPattern.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoCodecs.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoToolboxDecoder.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoToolboxEncoder.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCodec.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/RawCodec.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/TestPattern.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoCodecs.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoToolboxDecoder.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoToolboxEncoder.swift"
+      ],
+      "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build",
       "wholeModuleOptimization" : false
     },
     "C.RDConnection-arm64-apple-macosx26.0-debug.module" : {
@@ -955,6 +1299,153 @@
       "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDInput.build",
       "wholeModuleOptimization" : false
     },
+    "C.RDProtocol-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/sources",
+      "importPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/BinaryCoding.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/InputEvent.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/ProtocolConstants.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/RemoteFrame.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/SessionMessages.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDInput.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RDProtocol",
+      "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDProtocol.swiftmodule",
+      "objects" : [
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/BinaryCoding.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/InputEvent.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/ProtocolConstants.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/RemoteFrame.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/SessionMessages.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/include/RDProtocol-Swift.h",
+        "-swift-version",
+        "5",
+        "-enable-upcoming-feature",
+        "ExistentialAny",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "screenforge"
+      ],
+      "outputFileMapPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/BinaryCoding.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/InputEvent.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/ProtocolConstants.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/RemoteFrame.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/SessionMessages.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDProtocol.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/BinaryCoding.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/InputEvent.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/ProtocolConstants.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/RemoteFrame.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/SessionMessages.swift"
+      ],
+      "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build",
+      "wholeModuleOptimization" : false
+    },
     "C.RDRendering-arm64-apple-macosx26.0-debug.module" : {
       "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
       "fileList" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/sources",
@@ -1227,6 +1718,552 @@
         "/Users/tunnaduong/dev/ScreenForge/Tests/RDRenderingTests/RenderingTests.swift"
       ],
       "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RDSecurity-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/sources",
+      "importPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/DeviceIdentity.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/Handshake.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/KeyStore.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/SecureChannel.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/TrustStore.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDProtocol.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDTransport.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RDSecurity",
+      "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSecurity.swiftmodule",
+      "objects" : [
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/DeviceIdentity.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/Handshake.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/KeyStore.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/SecureChannel.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/TrustStore.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/include/RDSecurity-Swift.h",
+        "-swift-version",
+        "5",
+        "-enable-upcoming-feature",
+        "ExistentialAny",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "screenforge"
+      ],
+      "outputFileMapPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/DeviceIdentity.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/Handshake.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/KeyStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/SecureChannel.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/TrustStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSecurity.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/DeviceIdentity.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/Handshake.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/KeyStore.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/SecureChannel.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/TrustStore.swift"
+      ],
+      "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RDSession-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/sources",
+      "importPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSession/ClientIdentity.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSession/ScreenForgeConnection.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDInput.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDConnection.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDProtocol.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDTransport.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSecurity.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCodec.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RDSession",
+      "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSession.swiftmodule",
+      "objects" : [
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/ClientIdentity.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/ScreenForgeConnection.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/include/RDSession-Swift.h",
+        "-swift-version",
+        "5",
+        "-enable-upcoming-feature",
+        "ExistentialAny",
+        "-O",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "screenforge"
+      ],
+      "outputFileMapPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/ClientIdentity.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/ScreenForgeConnection.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSession.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDSession/ClientIdentity.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDSession/ScreenForgeConnection.swift"
+      ],
+      "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RDSessionTests-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSessionTests.build/sources",
+      "importPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDSessionTests/ScreenForgeConnectionTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSession.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDAgent.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDConnection.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDInput.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDProtocol.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDRendering.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCodec.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSecurity.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDTransport.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSessionTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RDSessionTests",
+      "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSessionTests.swiftmodule",
+      "objects" : [
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSessionTests.build/ScreenForgeConnectionTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-enable-upcoming-feature",
+        "ExistentialAny",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "screenforge"
+      ],
+      "outputFileMapPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSessionTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSessionTests.build/ScreenForgeConnectionTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSessionTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/tunnaduong/dev/ScreenForge/Tests/RDSessionTests/ScreenForgeConnectionTests.swift"
+      ],
+      "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSessionTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RDTransport-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/sources",
+      "importPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/Bonjour.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/FrameTransport.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/NetworkConnection.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RDTransport",
+      "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDTransport.swiftmodule",
+      "objects" : [
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/Bonjour.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/FrameTransport.swift.o",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/NetworkConnection.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/include/RDTransport-Swift.h",
+        "-swift-version",
+        "5",
+        "-enable-upcoming-feature",
+        "ExistentialAny",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "screenforge"
+      ],
+      "outputFileMapPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/Bonjour.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/FrameTransport.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/NetworkConnection.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDTransport.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/Bonjour.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/FrameTransport.swift",
+        "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/NetworkConnection.swift"
+      ],
+      "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build",
       "wholeModuleOptimization" : false
     },
     "C.RDVNC-arm64-apple-macosx26.0-debug.module" : {
@@ -1555,6 +2592,114 @@
       "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDVNCTests.build",
       "wholeModuleOptimization" : false
     },
+    "C.ScreenForgeAgent-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/sources",
+      "importPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/ScreenForgeAgent/AgentMain.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDAgent.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "ScreenForgeAgent",
+      "moduleOutputPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/ScreenForgeAgent.swiftmodule",
+      "objects" : [
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/AgentMain.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "ScreenForgeAgent_main",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-enable-upcoming-feature",
+        "ExistentialAny",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "screenforge"
+      ],
+      "outputFileMapPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/AgentMain.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/ScreenForgeAgent.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/tunnaduong/dev/ScreenForge/Sources/ScreenForgeAgent/AgentMain.swift"
+      ],
+      "tempsPath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build",
+      "wholeModuleOptimization" : false
+    },
     "C.ScreenForgePackageTests-arm64-apple-macosx26.0-debug.module" : {
       "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
       "fileList" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgePackageTests.build/sources",
@@ -1571,6 +2716,10 @@
         {
           "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDVNCTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules/RDSessionTests.swiftmodule"
         },
         {
           "kind" : "file",
@@ -1789,6 +2938,81 @@
 
   },
   "swiftTargetScanArgs" : {
+    "RDAgent" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RDAgent",
+      "-package-name",
+      "screenforge",
+      "-c",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AdaptiveBitrate.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentServer.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentSession.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentSupport.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/FrameSource.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/InputInjector.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/ScreenCaptureSource.swift",
+      "-I",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/include/RDAgent-Swift.h",
+      "-swift-version",
+      "5",
+      "-enable-upcoming-feature",
+      "ExistentialAny",
+      "-O",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "screenforge",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
     "RDClient" : [
       "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
       "-module-name",
@@ -1968,6 +3192,79 @@
       "5",
       "-enable-upcoming-feature",
       "ExistentialAny",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "screenforge",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "RDCodec" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RDCodec",
+      "-package-name",
+      "screenforge",
+      "-c",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/RawCodec.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/TestPattern.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoCodecs.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoToolboxDecoder.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoToolboxEncoder.swift",
+      "-I",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/include/RDCodec-Swift.h",
+      "-swift-version",
+      "5",
+      "-enable-upcoming-feature",
+      "ExistentialAny",
+      "-O",
       "-plugin-path",
       "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
       "-sdk",
@@ -2285,6 +3582,78 @@
       "-driver-use-frontend-path",
       "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
     ],
+    "RDProtocol" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RDProtocol",
+      "-package-name",
+      "screenforge",
+      "-c",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/BinaryCoding.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/InputEvent.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/ProtocolConstants.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/RemoteFrame.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/SessionMessages.swift",
+      "-I",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/include/RDProtocol-Swift.h",
+      "-swift-version",
+      "5",
+      "-enable-upcoming-feature",
+      "ExistentialAny",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "screenforge",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
     "RDRendering" : [
       "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
       "-module-name",
@@ -2389,6 +3758,285 @@
       "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
       "-parseable-output",
       "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-enable-upcoming-feature",
+      "ExistentialAny",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "screenforge",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "RDSecurity" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RDSecurity",
+      "-package-name",
+      "screenforge",
+      "-c",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/DeviceIdentity.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/Handshake.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/KeyStore.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/SecureChannel.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/TrustStore.swift",
+      "-I",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/include/RDSecurity-Swift.h",
+      "-swift-version",
+      "5",
+      "-enable-upcoming-feature",
+      "ExistentialAny",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "screenforge",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "RDSession" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RDSession",
+      "-package-name",
+      "screenforge",
+      "-c",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDSession/ClientIdentity.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDSession/ScreenForgeConnection.swift",
+      "-I",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/include/RDSession-Swift.h",
+      "-swift-version",
+      "5",
+      "-enable-upcoming-feature",
+      "ExistentialAny",
+      "-O",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "screenforge",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "RDSessionTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RDSessionTests",
+      "-package-name",
+      "screenforge",
+      "-c",
+      "/Users/tunnaduong/dev/ScreenForge/Tests/RDSessionTests/ScreenForgeConnectionTests.swift",
+      "-I",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-enable-upcoming-feature",
+      "ExistentialAny",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "screenforge",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "RDTransport" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RDTransport",
+      "-package-name",
+      "screenforge",
+      "-c",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/Bonjour.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/FrameTransport.swift",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/NetworkConnection.swift",
+      "-I",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/include/RDTransport-Swift.h",
       "-swift-version",
       "5",
       "-enable-upcoming-feature",
@@ -2577,6 +4225,75 @@
       "-driver-use-frontend-path",
       "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
     ],
+    "ScreenForgeAgent" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "ScreenForgeAgent",
+      "-package-name",
+      "screenforge",
+      "-c",
+      "/Users/tunnaduong/dev/ScreenForge/Sources/ScreenForgeAgent/AgentMain.swift",
+      "-I",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "ScreenForgeAgent_main",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-enable-upcoming-feature",
+      "ExistentialAny",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "screenforge",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
     "ScreenForgePackageTests" : [
       "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
       "-module-name",
@@ -2718,9 +4435,22 @@
     ]
   },
   "targetDependencyMap" : {
+    "RDAgent" : [
+      "RDCodec",
+      "RDSecurity",
+      "RDTransport",
+      "RDProtocol",
+      "RDInput",
+      "RDCore"
+    ],
     "RDClient" : [
       "RDClipboard",
       "RDRendering",
+      "RDSession",
+      "RDCodec",
+      "RDSecurity",
+      "RDTransport",
+      "RDProtocol",
       "RDVNC",
       "CZlib",
       "RDConnection",
@@ -2731,6 +4461,11 @@
       "RDClient",
       "RDClipboard",
       "RDRendering",
+      "RDSession",
+      "RDCodec",
+      "RDSecurity",
+      "RDTransport",
+      "RDProtocol",
       "RDVNC",
       "CZlib",
       "RDConnection",
@@ -2739,6 +4474,11 @@
     ],
     "RDClipboard" : [
       "RDConnection",
+      "RDInput",
+      "RDCore"
+    ],
+    "RDCodec" : [
+      "RDProtocol",
       "RDInput",
       "RDCore"
     ],
@@ -2757,6 +4497,10 @@
     "RDInput" : [
       "RDCore"
     ],
+    "RDProtocol" : [
+      "RDInput",
+      "RDCore"
+    ],
     "RDRendering" : [
       "RDConnection",
       "RDInput",
@@ -2766,6 +4510,36 @@
       "RDRendering",
       "RDConnection",
       "RDInput",
+      "RDCore"
+    ],
+    "RDSecurity" : [
+      "RDTransport",
+      "RDProtocol",
+      "RDInput",
+      "RDCore"
+    ],
+    "RDSession" : [
+      "RDCodec",
+      "RDSecurity",
+      "RDTransport",
+      "RDProtocol",
+      "RDConnection",
+      "RDInput",
+      "RDCore"
+    ],
+    "RDSessionTests" : [
+      "RDRendering",
+      "RDAgent",
+      "RDSession",
+      "RDCodec",
+      "RDSecurity",
+      "RDTransport",
+      "RDProtocol",
+      "RDConnection",
+      "RDInput",
+      "RDCore"
+    ],
+    "RDTransport" : [
       "RDCore"
     ],
     "RDVNC" : [
@@ -2781,13 +4555,29 @@
       "RDInput",
       "RDCore"
     ],
+    "ScreenForgeAgent" : [
+      "RDAgent",
+      "RDCodec",
+      "RDSecurity",
+      "RDTransport",
+      "RDProtocol",
+      "RDInput",
+      "RDCore"
+    ],
     "ScreenForgePackageTests" : [
       "RDClientTests",
       "RDClient",
       "RDClipboard",
       "RDConnectionTests",
       "RDRenderingTests",
+      "RDSessionTests",
       "RDRendering",
+      "RDAgent",
+      "RDSession",
+      "RDCodec",
+      "RDSecurity",
+      "RDTransport",
+      "RDProtocol",
       "RDVNCTests",
       "RDVNC",
       "CZlib",
@@ -2826,6 +4616,44 @@
     }
   },
   "writeCommands" : {
+    "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AdaptiveBitrate.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentServer.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentSession.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/AgentSupport.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/FrameSource.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/InputInjector.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDAgent/ScreenCaptureSource.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/sources"
+    },
     "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClient.build/sources" : {
       "alwaysOutOfDate" : false,
       "inputs" : [
@@ -2891,6 +4719,36 @@
         }
       ],
       "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/sources"
+    },
+    "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/RawCodec.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/TestPattern.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoCodecs.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoToolboxDecoder.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDCodec/VideoToolboxEncoder.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/sources"
     },
     "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDConnection.build/sources" : {
       "alwaysOutOfDate" : false,
@@ -2988,6 +4846,36 @@
       ],
       "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDInput.build/sources"
     },
+    "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/BinaryCoding.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/InputEvent.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/ProtocolConstants.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/RemoteFrame.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDProtocol/SessionMessages.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/sources"
+    },
     "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/sources" : {
       "alwaysOutOfDate" : false,
       "inputs" : [
@@ -3039,6 +4927,90 @@
         }
       ],
       "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/sources"
+    },
+    "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/DeviceIdentity.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/Handshake.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/KeyStore.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/SecureChannel.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSecurity/TrustStore.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/sources"
+    },
+    "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSession/ClientIdentity.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDSession/ScreenForgeConnection.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/sources"
+    },
+    "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSessionTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Tests/RDSessionTests/ScreenForgeConnectionTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSessionTests.build/sources"
+    },
+    "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/Bonjour.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/FrameTransport.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/RDTransport/NetworkConnection.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/sources"
     },
     "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDVNC.build/sources" : {
       "alwaysOutOfDate" : false,
@@ -3108,6 +5080,20 @@
       ],
       "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDVNCTests.build/sources"
     },
+    "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/Sources/ScreenForgeAgent/AgentMain.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/sources"
+    },
     "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgePackageTests.build/sources" : {
       "alwaysOutOfDate" : false,
       "inputs" : [
@@ -3128,6 +5114,34 @@
         {
           "kind" : "virtual",
           "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AdaptiveBitrate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentServer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentSession.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentSupport.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/FrameSource.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/InputInjector.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/ScreenCaptureSource.swift.o"
         },
         {
           "kind" : "file",
@@ -3164,6 +5178,26 @@
         {
           "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDClipboard.build/PlatformPasteboard.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/RawCodec.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/TestPattern.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoCodecs.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoToolboxDecoder.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoToolboxEncoder.swift.o"
         },
         {
           "kind" : "file",
@@ -3223,6 +5257,26 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/BinaryCoding.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/InputEvent.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/ProtocolConstants.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/RemoteFrame.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/SessionMessages.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRendering.build/FrameBuffer.swift.o"
         },
         {
@@ -3252,6 +5306,50 @@
         {
           "kind" : "file",
           "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDRenderingTests.build/RenderingTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/DeviceIdentity.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/Handshake.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/KeyStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/SecureChannel.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/TrustStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/ClientIdentity.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSession.build/ScreenForgeConnection.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSessionTests.build/ScreenForgeConnectionTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/Bonjour.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/FrameTransport.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/NetworkConnection.swift.o"
         },
         {
           "kind" : "file",
@@ -3307,6 +5405,162 @@
         }
       ],
       "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgePackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/screenforge-agent-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/screenforge-agent-entitlement.plist"
+    },
+    "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/screenforge-agent.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AdaptiveBitrate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentServer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentSession.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/AgentSupport.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/FrameSource.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/InputInjector.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDAgent.build/ScreenCaptureSource.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/RawCodec.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/TestPattern.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoCodecs.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoToolboxDecoder.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCodec.build/VideoToolboxEncoder.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCore.build/Brand.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCore.build/DiagnosticsLog.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCore.build/Log.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDCore.build/Utilities.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDInput.build/KeyMap.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDInput.build/RemoteInput.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDInput.build/ShortcutPolicy.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/BinaryCoding.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/InputEvent.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/ProtocolConstants.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/RemoteFrame.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDProtocol.build/SessionMessages.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/DeviceIdentity.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/Handshake.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/KeyStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/SecureChannel.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDSecurity.build/TrustStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/Bonjour.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/FrameTransport.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/RDTransport.build/NetworkConnection.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/ScreenForgeAgent.build/AgentMain.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/screenforge-agent.product/Objects.LinkFileList"
     },
     "/Users/tunnaduong/dev/ScreenForge/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
       "alwaysOutOfDate" : true,

@@ -80,6 +80,36 @@ final class MetalRendererTests: XCTestCase {
         XCTAssertNotEqual(pixel(32, 2), [0, 0, 255, 255], "top is letterbox in Fit mode")
     }
 
+    /// Decoded H.264/HEVC frames are 4:2:0 full-range Y'CbCr; the shader converts them to RGB (BT.709).
+    func testRendersYCbCrVideoFrameAsCorrectColour() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("No Metal device") }
+        let width = 64, height = 32
+        let attrs: [CFString: Any] = [kCVPixelBufferMetalCompatibilityKey: true, kCVPixelBufferIOSurfacePropertiesKey: [:] as CFDictionary]
+        var buffer: CVPixelBuffer?
+        XCTAssertEqual(CVPixelBufferCreate(nil, width, height, kCVPixelFormatType_420YpCbCr8BiPlanarFullRange, attrs as CFDictionary, &buffer), kCVReturnSuccess)
+        let pb = try XCTUnwrap(buffer)
+        // Pure red in BT.709 full range: Y=54, Cb=98, Cr=255.
+        CVPixelBufferLockBaseAddress(pb, [])
+        let luma = try XCTUnwrap(CVPixelBufferGetBaseAddressOfPlane(pb, 0)).assumingMemoryBound(to: UInt8.self)
+        let chroma = try XCTUnwrap(CVPixelBufferGetBaseAddressOfPlane(pb, 1)).assumingMemoryBound(to: UInt8.self)
+        for y in 0..<height { memset(luma + y * CVPixelBufferGetBytesPerRowOfPlane(pb, 0), 54, width) }
+        for y in 0..<height / 2 {
+            let row = chroma + y * CVPixelBufferGetBytesPerRowOfPlane(pb, 1)
+            for x in stride(from: 0, to: width, by: 2) { row[x] = 98; row[x + 1] = 255 }
+        }
+        CVPixelBufferUnlockBaseAddress(pb, [])
+
+        let renderer = try MetalRenderer()
+        renderer.setCursor(nil)
+        let (texture, _) = try renderer.renderOffscreen(frame: RenderFrame(pixelBuffer: pb, frameID: 1), size: CGSize(width: width, height: height))
+        var pixel = [UInt8](repeating: 0, count: 4)
+        texture.getBytes(&pixel, bytesPerRow: width * 4, from: MTLRegionMake2D(32, 16, 1, 1), mipmapLevel: 0)
+        // BGRA
+        XCTAssertLessThanOrEqual(pixel[0], 3)
+        XCTAssertLessThanOrEqual(pixel[1], 3)
+        XCTAssertGreaterThanOrEqual(pixel[2], 252)
+    }
+
     func testFrameBufferKeepsNewestAndCountsSkips() throws {
         let fb = FrameBuffer()
         let a = RenderFrame(pixelBuffer: try bgraBuffer(width: 2, height: 2, b: 0, g: 0, r: 0), frameID: 1)

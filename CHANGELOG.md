@@ -2,6 +2,14 @@
 
 ## [Unreleased] — 0.1.0
 
+### ScreenForge agent (H.264/HEVC)
+- `screenforge-agent`: ScreenCaptureKit capture → VideoToolbox HEVC/H.264 → encrypted stream, with input
+  injection, adaptive bitrate and Bonjour advertising. Restored from the experimental branch.
+- `screenforge://` connections in the app: pairing with a 6-digit code confirmed on both sides,
+  pinned identities, hardware decode straight into the Metal renderer.
+- Agents are discovered automatically next to VNC servers.
+- Not yet: clipboard sync and remote pointer shape on the agent path.
+
 ### Performance
 - Hot path (network buffer, decoders, renderer) is always compiled with optimization, even in Debug.
 - ZRLE decoder rewritten on raw pointers with reused inflate buffers, decompressing straight from the
