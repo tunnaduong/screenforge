@@ -208,12 +208,16 @@ public final class RemoteDesktopUIView: MetalView, UIKeyInput, UIGestureRecogniz
         }
     }
 
+    /// Fraction of finger travel applied to the remote page per swipe.
+    static let scrollSpeed: CGFloat = 0.6
+
     private func sendScroll(_ delta: CGPoint) {
         let dx = scrollAxes.x ? delta.x : 0
         let dy = scrollAxes.y ? delta.y : 0
         guard dx != 0 || dy != 0 else { return }
         // Negated: the content follows the fingers (the protocol's positive dy scrolls the view up).
-        session?.send(.scroll(dx: -dx, dy: -dy, isPrecise: true))
+        // Scaled down from the raw finger travel so a swipe moves the page at a comfortable pace.
+        session?.send(.scroll(dx: -dx * Self.scrollSpeed, dy: -dy * Self.scrollSpeed, isPrecise: true))
     }
 
     // MARK: Momentum
