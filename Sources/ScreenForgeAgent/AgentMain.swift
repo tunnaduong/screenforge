@@ -16,6 +16,18 @@ struct ScreenForgeAgentMain {
         setvbuf(stdout, nil, _IOLBF, 0) // line-buffered even when redirected to a file
         LogConfiguration.mirrorToStderr = true
         let arguments = Array(CommandLine.arguments.dropFirst())
+        if arguments.contains("--help") || arguments.contains("-h") {
+            print("""
+            screenforge-agent [--name NAME] [--port 7390] [--fps 60] [--test-pattern] [--trust-new-devices]
+
+              --name NAME          name shown to clients (default: this computer's name)
+              --port PORT          TCP port to listen on (default: 7390)
+              --fps N              maximum frame rate (default: 60)
+              --test-pattern       stream a generated picture instead of the screen
+              --trust-new-devices  approve every client without asking (testing only)
+            """)
+            exit(0)
+        }
         func value(_ flag: String) -> String? {
             guard let i = arguments.firstIndex(of: flag), i + 1 < arguments.count else { return nil }
             return arguments[i + 1]
