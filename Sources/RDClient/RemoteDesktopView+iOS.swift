@@ -402,6 +402,19 @@ public final class RemoteDesktopUIView: MetalView, UIGestureRecognizerDelegate {
         setPan(pan)
     }
 
+    private var lastLayoutHeight: CGFloat = 0
+
+    /// When the view gets shorter (keyboard or bars appear) while zoomed, keep what was at the bottom
+    /// edge at the new bottom edge: the desktop is pushed up instead of being covered.
+    override public func layoutSubviews() {
+        super.layoutSubviews()
+        let height = bounds.height
+        defer { lastLayoutHeight = height }
+        guard lastLayoutHeight > 0, height != lastLayoutHeight, renderer.zoom > 1.01 else { return }
+        let shrink = (lastLayoutHeight - height) * contentScaleFactor
+        setPan(CGPoint(x: renderer.pan.x, y: renderer.pan.y - shrink / 2))
+    }
+
     private func setPan(_ pan: CGPoint) {
         renderer.pan = pan
         // Store the clamped value so further drags don't have to "unwind" an overshoot.
