@@ -159,6 +159,26 @@ public final class CGEventInjector: InputInjector, @unchecked Sendable {
     }
 
     private func postText(_ text: String) {
+        // Newline and tab must be posted as the Return/Tab keys: apps ignore them as Unicode text.
+        var run = ""
+        for ch in text {
+            let usage: UInt16? = switch ch {
+            case "\n", "\r", "\r\n": HIDUsage.returnKey
+            case "\t": HIDUsage.tab
+            default: nil
+            }
+            if let usage, let macKey = MacKeyMap.macKeyCode(forHIDUsage: usage) {
+                if !run.isEmpty { postUnicode(run); run = "" }
+                postKey(macKey: macKey, down: true, flags: [])
+                postKey(macKey: macKey, down: false, flags: [])
+            } else {
+                run.append(ch)
+            }
+        }
+        if !run.isEmpty { postUnicode(run) }
+    }
+
+    private func postUnicode(_ text: String) {
         let utf16 = Array(text.utf16)
         var index = 0
         while index < utf16.count {

@@ -365,16 +365,37 @@ public final class SessionController: ObservableObject, Identifiable {
 
     /// Sends typed text, applying latched modifiers (e.g. ⌘ + "c") and then releasing them.
     public func sendText(_ text: String) {
+        // The software keyboard's Return and Tab arrive here as "\n" and "\t". Send them as real
+        // key presses: a Unicode newline posted as text does not reach macOS as the Return key.
         guard !latchedModifiers.isEmpty else {
-            send(.text(text))
+            var run = ""
+            for ch in text {
+                if let usage = Self.controlKeyUsage(for: ch) {
+                    if !run.isEmpty { send(.text(run)); run = "" }
+                    tapKey(usage: usage)
+                } else {
+                    run.append(ch)
+                }
+            }
+            if !run.isEmpty { send(.text(run)) }
             return
         }
-        for scalar in text.unicodeScalars {
-            let chars = String(scalar)
-            send(.key(KeyInput(usage: 0, characters: chars, isDown: true, modifiers: latchedModifiers)))
-            send(.key(KeyInput(usage: 0, characters: chars, isDown: false, modifiers: latchedModifiers)))
+        for ch in text {
+            let usage = Self.controlKeyUsage(for: ch) ?? 0
+            let chars: String? = usage == 0 ? String(ch) : nil
+            send(.key(KeyInput(usage: usage, characters: chars, isDown: true, modifiers: latchedModifiers)))
+            send(.key(KeyInput(usage: usage, characters: chars, isDown: false, modifiers: latchedModifiers)))
         }
         releaseLatchedModifiers()
+    }
+
+    /// HID usage for a text character that is really a key press (Return, Tab), or nil for plain text.
+    static func controlKeyUsage(for ch: Character) -> UInt16? {
+        switch ch {
+        case "\n", "\r", "\r\n": HIDUsage.returnKey
+        case "\t": HIDUsage.tab
+        default: nil
+        }
     }
 
     /// Presses and releases a special key (Esc, Tab, arrows…) honoring latched modifiers.
