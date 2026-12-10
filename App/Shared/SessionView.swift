@@ -194,15 +194,15 @@ struct SessionView: View {
             if controlsVisible {
                 bottomBar
                     .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+            } else {
+                // Its own strip below the desktop, so it never covers the remote screen.
+                revealButton
+                    .frame(maxWidth: .infinity)
+                    .background(Color.black)
             }
         }
         // When the controls are hidden, the desktop uses the full screen, up to the status bar area.
         .ignoresSafeArea(edges: controlsVisible ? [] : [.top])
-        .overlay(alignment: .bottom) {
-            if !controlsVisible {
-                revealButton
-            }
-        }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: controlsVisible)
         .buttonStyle(.plain)
     }
