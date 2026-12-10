@@ -23,6 +23,22 @@ enum ServiceInstaller {
         return URL(fileURLWithPath: path).resolvingSymlinksInPath().path
     }
 
+    /// Whether this process is the one launchd runs for the service.
+    static var isRunningAsService: Bool {
+        ProcessInfo.processInfo.environment["XPC_SERVICE_NAME"] == label
+    }
+
+    static var isInstalled: Bool { FileManager.default.fileExists(atPath: plistURL.path) }
+
+    /// (Re)starts the installed service. Returns launchctl's status (0 on success).
+    @discardableResult
+    static func start() -> Int32 {
+        launchctl(["bootout", "\(domain)/\(label)"])
+        return launchctl(["bootstrap", domain, plistURL.path])
+    }
+
+    /// Writes the LaunchAgent and tries to start it. Inside a sandbox (Homebrew's install steps)
+    /// starting can fail; the service then starts when the app is opened, or at the next login.
     static func install(extraArguments: [String]) throws {
         try FileManager.default.createDirectory(at: plistURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: logURL.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -38,15 +54,12 @@ enum ServiceInstaller {
         ]
         let data = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
         try data.write(to: plistURL, options: .atomic)
-        launchctl(["bootout", "\(domain)/\(label)"]) // ignore "not loaded"
-        let status = launchctl(["bootstrap", domain, plistURL.path])
-        guard status == 0 else {
-            throw NSError(domain: "ScreenForgeAgent", code: Int(status), userInfo: [
-                NSLocalizedDescriptionKey: "launchctl bootstrap failed (\(status)). See \(logURL.path).",
-            ])
-        }
         print("ScreenForge agent is installed as a background service (\(label)).")
         print("It starts at login and restarts if it stops. Log: \(logURL.path)")
+        let status = start()
+        if status != 0 {
+            print("Not started yet (launchctl \(status)): open ScreenForge Agent to start it now.")
+        }
     }
 
     static func uninstall() {

@@ -45,6 +45,13 @@ struct ScreenForgeAgentMain {
         }
         // Without a terminal (background service), pairing requests are shown as a dialog.
         let interactive = isatty(STDIN_FILENO) != 0
+        // Opening the app (Finder, `open`, Homebrew's install) starts the installed background service
+        // instead of running a second copy.
+        if !interactive, arguments.isEmpty, ServiceInstaller.isInstalled, !ServiceInstaller.isRunningAsService {
+            let status = ServiceInstaller.start()
+            print(status == 0 ? "ScreenForge agent service started." : "Could not start the service (launchctl \(status)).")
+            exit(status == 0 ? 0 : 1)
+        }
         func value(_ flag: String) -> String? {
             guard let i = arguments.firstIndex(of: flag), i + 1 < arguments.count else { return nil }
             return arguments[i + 1]
