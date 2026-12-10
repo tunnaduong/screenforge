@@ -67,6 +67,17 @@ struct SessionView: View {
             }
         }
         .onChange(of: settings.clipboardSync) { _, enabled in session.clipboardSyncEnabled = enabled }
+        .alert(
+            "Clipboard",
+            isPresented: Binding(
+                get: { session.clipboardNotice != nil },
+                set: { if !$0 { session.clipboardNotice = nil } }
+            )
+        ) {
+            Button("OK", role: .cancel) { session.clipboardNotice = nil }
+        } message: {
+            Text(session.clipboardNotice ?? "")
+        }
     }
 
     private var platformIgnoredEdges: Edge.Set {

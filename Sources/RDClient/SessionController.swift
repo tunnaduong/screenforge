@@ -97,6 +97,8 @@ public final class SessionController: ObservableObject, Identifiable {
     @Published public private(set) var stats = SessionStats()
     @Published public var scalingMode: ScalingMode { didSet { renderer?.scalingMode = scalingMode } }
     @Published public var clipboardSyncEnabled: Bool { didSet { clipboard?.isEnabled = clipboardSyncEnabled } }
+    /// Result of a manual clipboard send, shown to the user.
+    @Published public var clipboardNotice: String?
     /// Sticky modifiers from the on-screen modifier bar (iOS).
     @Published public private(set) var latchedModifiers: ModifierFlags = []
 
@@ -442,8 +444,18 @@ public final class SessionController: ObservableObject, Identifiable {
     }
 
     public func sendClipboardNow() {
-        guard let connection, let data = SystemPasteboard().readItems(maxBytes: ClipboardSyncService.maxPayloadBytes).nilIfEmpty else { return }
+        guard let connection else {
+            clipboardNotice = "Not connected."
+            return
+        }
+        guard let data = SystemPasteboard().readItems(maxBytes: ClipboardSyncService.maxPayloadBytes).nilIfEmpty else {
+            // On iOS, reading another app's copy needs the "Paste from Other Apps" permission. Without it
+            // (or when the clipboard is empty) nothing is read, so say so instead of failing silently.
+            clipboardNotice = "Could not read the clipboard. If iOS asked for permission to paste from another app, allow it. Otherwise go to Settings > ScreenForge > Paste from Other Apps and choose Allow."
+            return
+        }
         connection.sendClipboard(ClipboardData(items: data))
+        clipboardNotice = "Clipboard sent. Press ⌘V on the Mac to paste it."
     }
 }
 
