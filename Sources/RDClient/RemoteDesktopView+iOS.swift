@@ -221,10 +221,15 @@ public final class RemoteDesktopUIView: MetalView, UIGestureRecognizerDelegate {
             guard let p = normalized(g.location(in: self)) else { return }
             switch g.state {
             case .began:
+                cursor = p
                 session?.send(.pointerMove(x: p.x, y: p.y))
+                keepCursorVisible()
                 session?.send(.pointerButton(.left, isDown: true, x: p.x, y: p.y))
             case .changed:
+                // Dragging to the edge while zoomed pans the view, so the rest of the desktop can be reached.
+                cursor = p
                 session?.send(.pointerMove(x: p.x, y: p.y))
+                keepCursorVisible()
             default:
                 session?.send(.pointerButton(.left, isDown: false, x: p.x, y: p.y))
             }
