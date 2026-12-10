@@ -20,19 +20,14 @@ struct SessionView: View {
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
+            #if os(macOS)
             if let renderer = session.renderer {
                 desktop(renderer)
-                    .ignoresSafeArea(edges: platformIgnoredEdges)
             }
             statusOverlay
-            if settings.showPerformanceHUD, session.state == .connected {
-                PerformanceHUD(stats: session.stats)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .padding(12)
-                    .allowsHitTesting(false)
-            }
-            #if os(iOS)
-            iOSControls
+            performanceHUD
+            #else
+            iOSLayout
             #endif
         }
         #if os(macOS)
@@ -80,14 +75,14 @@ struct SessionView: View {
         }
     }
 
-    private var platformIgnoredEdges: Edge.Set {
-        #if os(iOS)
-        // Keep the bottom safe area: the remote desktop then shrinks above the software keyboard
-        // instead of being covered by it.
-        [.top, .horizontal]
-        #else
-        []
-        #endif
+    @ViewBuilder
+    private var performanceHUD: some View {
+        if settings.showPerformanceHUD, session.state == .connected {
+            PerformanceHUD(stats: session.stats)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .padding(12)
+                .allowsHitTesting(false)
+        }
     }
 
     @ViewBuilder
@@ -176,56 +171,79 @@ struct SessionView: View {
     // MARK: iOS controls
 
     #if os(iOS)
-    private var iOSControls: some View {
+    /// The remote desktop is a sibling of the bars, not underneath them, so the bars never cover it.
+    /// The desktop area takes whatever space the bars leave, including when the keyboard is up.
+    private var iOSLayout: some View {
         VStack(spacing: 0) {
             if controlsVisible {
-                HStack(spacing: 12) {
-                    Button { close() } label: {
-                        Label("Disconnect", systemImage: "chevron.backward")
-                    }
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(session.title).font(.headline).lineLimit(1)
-                        Text(session.url.summary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
-                    }
-                    Spacer()
-                    EncryptionBadge(encrypted: session.isEncrypted)
-                    Menu {
-                        Toggle("Performance HUD", isOn: $settings.showPerformanceHUD)
-                        Toggle("Sync Clipboard", isOn: $settings.clipboardSync)
-                        Button("Send Clipboard", systemImage: "doc.on.clipboard") { session.sendClipboardNow() }
-                        Button("Connection Info", systemImage: "info.circle") { showInfo = true }
-                        Button("Disconnect", systemImage: "xmark", role: .destructive) { close() }
-                    } label: {
-                        Image(systemName: "ellipsis.circle").font(.title3)
-                    }
-                    .accessibilityLabel("More")
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .background(.ultraThinMaterial)
-                .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                topBar
+                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
             }
-            Spacer()
+            ZStack {
+                if let renderer = session.renderer {
+                    desktop(renderer)
+                }
+                statusOverlay
+                performanceHUD
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
             if showKeyboard {
                 ModifierBar(session: session)
             }
             if controlsVisible {
                 bottomBar
                     .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
-            } else {
-                Button { reveal() } label: {
-                    Image(systemName: "chevron.compact.up")
-                        .font(.title2.weight(.semibold))
-                        .padding(.horizontal, 24)
-                        .padding(.vertical, 6)
-                        .background(.ultraThinMaterial, in: Capsule())
-                }
-                .accessibilityLabel("Show controls")
-                .padding(.bottom, 6)
+            }
+        }
+        // When the controls are hidden, the desktop uses the full screen, up to the status bar area.
+        .ignoresSafeArea(edges: controlsVisible ? [] : [.top])
+        .overlay(alignment: .bottom) {
+            if !controlsVisible {
+                revealButton
             }
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: controlsVisible)
         .buttonStyle(.plain)
+    }
+
+    private var topBar: some View {
+        HStack(spacing: 12) {
+            Button { close() } label: {
+                Label("Disconnect", systemImage: "chevron.backward")
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                Text(session.title).font(.headline).lineLimit(1)
+                Text(session.url.summary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+            }
+            Spacer()
+            EncryptionBadge(encrypted: session.isEncrypted)
+            Menu {
+                Toggle("Performance HUD", isOn: $settings.showPerformanceHUD)
+                Toggle("Sync Clipboard", isOn: $settings.clipboardSync)
+                Button("Send Clipboard", systemImage: "doc.on.clipboard") { session.sendClipboardNow() }
+                Button("Connection Info", systemImage: "info.circle") { showInfo = true }
+                Button("Disconnect", systemImage: "xmark", role: .destructive) { close() }
+            } label: {
+                Image(systemName: "ellipsis.circle").font(.title3)
+            }
+            .accessibilityLabel("More")
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(.ultraThinMaterial)
+    }
+
+    private var revealButton: some View {
+        Button { reveal() } label: {
+            Image(systemName: "chevron.compact.up")
+                .font(.title2.weight(.semibold))
+                .padding(.horizontal, 24)
+                .padding(.vertical, 6)
+                .background(.ultraThinMaterial, in: Capsule())
+        }
+        .accessibilityLabel("Show controls")
+        .padding(.bottom, 6)
     }
 
     private var bottomBar: some View {
