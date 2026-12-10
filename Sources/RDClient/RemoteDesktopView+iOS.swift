@@ -200,6 +200,7 @@ public final class RemoteDesktopUIView: MetalView, UIGestureRecognizerDelegate {
     }
 
     @objc private func handleTap(_ g: UITapGestureRecognizer) {
+        lastTouchEnded = CACurrentMediaTime()
         guard let p = target(for: g) else { return }
         click(.left, at: p)
     }
@@ -265,6 +266,13 @@ public final class RemoteDesktopUIView: MetalView, UIGestureRecognizerDelegate {
     override public func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         if touches.count == 1 { lastTouchEnded = CACurrentMediaTime() }
         super.touchesEnded(touches, with: event)
+    }
+
+    // A recognized tap or pan makes UIKit cancel the touch for this view instead of ending it,
+    // so the end time must be recorded here too.
+    override public func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if touches.count == 1 { lastTouchEnded = CACurrentMediaTime() }
+        super.touchesCancelled(touches, with: event)
     }
 
     @objc private func handleTwoFingerPan(_ g: UIPanGestureRecognizer) {
