@@ -71,7 +71,9 @@ struct SessionView: View {
 
     private var platformIgnoredEdges: Edge.Set {
         #if os(iOS)
-        .all
+        // Keep the bottom safe area: the remote desktop then shrinks above the software keyboard
+        // instead of being covered by it.
+        [.top, .horizontal]
         #else
         []
         #endif

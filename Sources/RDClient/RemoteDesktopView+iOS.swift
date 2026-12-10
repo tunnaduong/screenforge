@@ -1,22 +1,103 @@
 #if os(iOS)
+import QuartzCore
 import RDInput
 import RDRendering
 import SwiftUI
 import UIKit
 
+/// Hidden text view that owns the software keyboard.
+///
+/// A real `UITextView` (instead of `UIKeyInput`) lets iOS run its own text composition, so
+/// Vietnamese Telex and other input methods work, and the system repeats Delete while it is held.
+/// Committed text is forwarded to the remote as key presses; the sentinel character keeps a
+/// character in the field so that Delete always has something to remove.
+final class RemoteTextInputView: UITextView, UITextViewDelegate {
+    private static let sentinel = "\u{200B}"
+
+    /// Hardware key presses; returns true when the press was forwarded to the remote.
+    var onHardwareKeys: ((Set<UIPress>, Bool) -> Bool)?
+    /// Text the user committed (typed characters, Return as "\n", Tab as "\t").
+    var onText: ((String) -> Void)?
+    /// One Delete press.
+    var onDelete: (() -> Void)?
+
+    private let hiddenInput = UIView(frame: .zero)
+
+    /// True shows the system keyboard; false uses an empty input view so hardware keys still reach us.
+    var showsSystemKeyboard = false {
+        didSet {
+            guard oldValue != showsSystemKeyboard else { return }
+            inputView = showsSystemKeyboard ? nil : hiddenInput
+            reloadInputViews()
+        }
+    }
+
+    init() {
+        super.init(frame: CGRect(x: 0, y: 0, width: 1, height: 1), textContainer: nil)
+        delegate = self
+        resetToSentinel()
+        // Send keystrokes exactly as typed. The default keyboard (not ASCII-only) is what offers
+        // the Vietnamese keyboard.
+        autocorrectionType = .no
+        autocapitalizationType = .none
+        spellCheckingType = .no
+        smartQuotesType = .no
+        smartDashesType = .no
+        smartInsertDeleteType = .no
+        keyboardType = .default
+        backgroundColor = .clear
+        alpha = 0.01
+        inputView = hiddenInput
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        if onHardwareKeys?(presses, true) == true { return }
+        super.pressesBegan(presses, with: event)
+    }
+
+    override func pressesEnded(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        if onHardwareKeys?(presses, false) == true { return }
+        super.pressesEnded(presses, with: event)
+    }
+
+    override func pressesCancelled(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        if onHardwareKeys?(presses, false) == true { return }
+        super.pressesCancelled(presses, with: event)
+    }
+
+    private func resetToSentinel() {
+        text = Self.sentinel
+        selectedRange = NSRange(location: 1, length: 0)
+    }
+
+    // MARK: UITextViewDelegate
+
+    func textViewDidChange(_ textView: UITextView) {
+        // Still composing (marked text): wait until the input method commits it.
+        guard markedTextRange == nil else { return }
+        let current = text ?? ""
+        // Changes made here do not call back into the delegate.
+        resetToSentinel()
+        if !current.hasPrefix(Self.sentinel) { onDelete?() } // the sentinel itself was deleted
+        let typed = current.hasPrefix(Self.sentinel) ? String(current.dropFirst()) : current
+        if !typed.isEmpty { onText?(typed) }
+    }
+}
+
 /// Metal view with touch, trackpad and keyboard input for iPhone and iPad.
 ///
 /// Touch mode: tap = click where you tap, drag = mouse drag, long press / two-finger tap = right click.
-/// Trackpad mode: the screen moves a cursor; tap = click at the cursor.
+/// Trackpad mode: the screen moves a cursor; tap = click at the cursor; double-tap then drag = drag.
 /// Both: two-finger swipe scrolls in any direction (with momentum), pinch zooms around the fingers,
 /// three-finger drag pans a zoomed-in view.
-public final class RemoteDesktopUIView: MetalView, UIKeyInput, UIGestureRecognizerDelegate {
+public final class RemoteDesktopUIView: MetalView, UIGestureRecognizerDelegate {
     private weak var session: SessionController?
     var mode: TouchInputMode = .touch
     /// Normalized cursor position used in trackpad mode.
     private var cursor = CGPoint(x: 0.5, y: 0.5)
     private var pinchStartZoom: CGFloat = 1
-    private var softwareKeyboardVisible = false
 
     /// A two-finger gesture is either a scroll or a zoom, decided by whichever moves first,
     /// so scrolling never accidentally zooms (and vice versa).
@@ -30,39 +111,34 @@ public final class RemoteDesktopUIView: MetalView, UIKeyInput, UIGestureRecogniz
     private var momentumVelocity = CGPoint.zero
     private var momentumLastTimestamp: CFTimeInterval = 0
 
-    // UITextInputTraits: send keystrokes exactly as typed.
-    public var autocorrectionType: UITextAutocorrectionType = .no
-    public var autocapitalizationType: UITextAutocapitalizationType = .none
-    public var spellCheckingType: UITextSpellCheckingType = .no
-    public var smartQuotesType: UITextSmartQuotesType = .no
-    public var smartDashesType: UITextSmartDashesType = .no
-    public var smartInsertDeleteType: UITextSmartInsertDeleteType = .no
-    public var keyboardType: UIKeyboardType = .asciiCapable
+    /// When the last single touch ended; a touch that starts soon after arms a double-tap drag.
+    private var lastTouchEnded: CFTimeInterval = -1
+    private var doubleTapArmed = false
+    /// The left button is held down by a double-tap drag (trackpad mode).
+    private var dragging = false
+
+    private let textInput = RemoteTextInputView()
 
     init(renderer: MetalRenderer, session: SessionController) {
         self.session = session
         super.init(renderer: renderer)
         isMultipleTouchEnabled = true
+        addSubview(textInput)
+        textInput.onHardwareKeys = { [weak self] presses, down in self?.forward(presses, down: down) ?? false }
+        textInput.onText = { [weak self] text in self?.session?.sendText(text) }
+        textInput.onDelete = { [weak self] in self?.session?.tapKey(usage: HIDUsage.deleteBackward) }
         installGestures()
     }
 
-    override public var canBecomeFirstResponder: Bool { true }
-
     override public func didMoveToWindow() {
         super.didMoveToWindow()
-        if window != nil { becomeFirstResponder() }
+        if window != nil { textInput.becomeFirstResponder() }
     }
 
-    private let hiddenKeyboard = UIView(frame: .zero)
-
-    /// nil shows the system keyboard; an empty view hides it while keeping first-responder status.
-    override public var inputView: UIView? { softwareKeyboardVisible ? nil : hiddenKeyboard }
-
     func setSoftwareKeyboard(visible: Bool) {
-        guard visible != softwareKeyboardVisible else { return }
-        softwareKeyboardVisible = visible
-        reloadInputViews()
-        if !isFirstResponder { becomeFirstResponder() }
+        guard visible != textInput.showsSystemKeyboard else { return }
+        textInput.showsSystemKeyboard = visible
+        if !textInput.isFirstResponder { textInput.becomeFirstResponder() }
     }
 
     // MARK: Geometry
@@ -152,6 +228,20 @@ public final class RemoteDesktopUIView: MetalView, UIKeyInput, UIGestureRecogniz
                 session?.send(.pointerButton(.left, isDown: false, x: p.x, y: p.y))
             }
         case .trackpad:
+            if g.state == .began, doubleTapArmed {
+                // Double tap, then drag: hold the left button at the cursor for the whole drag.
+                doubleTapArmed = false
+                dragging = true
+                session?.send(.pointerButton(.left, isDown: true, x: cursor.x, y: cursor.y))
+            }
+            if g.state == .ended || g.state == .cancelled || g.state == .failed {
+                if dragging {
+                    dragging = false
+                    session?.send(.pointerButton(.left, isDown: false, x: cursor.x, y: cursor.y))
+                }
+                g.setTranslation(.zero, in: self)
+                return
+            }
             let t = g.translation(in: self)
             g.setTranslation(.zero, in: self)
             let size = contentSizeInPoints
@@ -167,7 +257,14 @@ public final class RemoteDesktopUIView: MetalView, UIKeyInput, UIGestureRecogniz
 
     override public func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         stopMomentum() // touching the screen stops a fling, like UIScrollView
+        // A single touch soon after another single touch is the second tap of a double tap.
+        doubleTapArmed = touches.count == 1 && CACurrentMediaTime() - lastTouchEnded < 0.35
         super.touchesBegan(touches, with: event)
+    }
+
+    override public func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if touches.count == 1 { lastTouchEnded = CACurrentMediaTime() }
+        super.touchesEnded(touches, with: event)
     }
 
     @objc private func handleTwoFingerPan(_ g: UIPanGestureRecognizer) {
@@ -317,32 +414,9 @@ public final class RemoteDesktopUIView: MetalView, UIKeyInput, UIGestureRecogniz
         session?.send(.pointerMove(x: p.x, y: p.y))
     }
 
-    // MARK: Keyboard (UIKeyInput = software keyboard)
-
-    public var hasText: Bool { true }
-
-    public func insertText(_ text: String) {
-        session?.sendText(text)
-    }
-
-    public func deleteBackward() {
-        session?.tapKey(usage: HIDUsage.deleteBackward)
-    }
-
     // MARK: Hardware keyboard
 
-    override public func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
-        if !forward(presses, down: true) { super.pressesBegan(presses, with: event) }
-    }
-
-    override public func pressesEnded(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
-        if !forward(presses, down: false) { super.pressesEnded(presses, with: event) }
-    }
-
-    override public func pressesCancelled(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
-        if !forward(presses, down: false) { super.pressesCancelled(presses, with: event) }
-    }
-
+    /// Forwards hardware key presses to the remote. Returns true when at least one press was forwarded.
     private func forward(_ presses: Set<UIPress>, down: Bool) -> Bool {
         var handled = false
         for press in presses {

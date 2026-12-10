@@ -29,6 +29,18 @@ final class ShortcutPolicyTests: XCTestCase {
         XCTAssertEqual(MacKeyMap.hidUsage(forMacKeyCode: 0x00), 0x04) // A
         XCTAssertEqual(MacKeyMap.hidUsage(forMacKeyCode: 0x37), HIDUsage.leftCommand)
     }
+
+    func testTypedCharactersMapToKeysForCommandShortcuts() {
+        // ⌘V from the software keyboard: "v" must become the V key, not text.
+        XCTAssertEqual(CharacterKeyMap.usage(for: "v")?.usage, 0x19)
+        XCTAssertEqual(CharacterKeyMap.usage(for: "v")?.shift, false)
+        XCTAssertEqual(CharacterKeyMap.usage(for: "V")?.usage, 0x19)
+        XCTAssertEqual(CharacterKeyMap.usage(for: "V")?.shift, true)
+        XCTAssertEqual(CharacterKeyMap.usage(for: "1")?.usage, 0x1E)
+        XCTAssertEqual(CharacterKeyMap.usage(for: "0")?.usage, 0x27)
+        XCTAssertEqual(CharacterKeyMap.usage(for: "-")?.usage, 0x2D)
+        XCTAssertNil(CharacterKeyMap.usage(for: "ệ")) // Vietnamese letters have no direct key
+    }
 }
 
 @MainActor

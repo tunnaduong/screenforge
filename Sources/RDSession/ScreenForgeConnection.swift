@@ -274,8 +274,16 @@ public final class ScreenForgeConnection: RemoteConnection, @unchecked Sendable 
         connection.send(.input(event), completion: nil)
     }
 
-    /// Clipboard sync is not part of the ScreenForge protocol yet.
-    public func sendClipboard(_: ClipboardData) {}
+    /// Sends this device's clipboard; the agent puts it on the Mac's pasteboard.
+    public func sendClipboard(_ data: ClipboardData) {
+        guard let connection = shared.withLock({ $0.connection }) else { return }
+        let items = data.items.compactMap { item in
+            RDProtocol.ClipboardItemType(rawValue: item.type.rawValue).map { RDProtocol.ClipboardItem(type: $0, data: item.data) }
+        }
+        guard !items.isEmpty else { return }
+        let payload = ClipboardPayload(sequence: DispatchTime.now().uptimeNanoseconds, items: items)
+        connection.send(.clipboard(payload), completion: nil)
+    }
 
     public static func map(_ input: RemoteInput) -> InputEvent? {
         switch input {

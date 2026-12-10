@@ -81,3 +81,25 @@ public enum MacKeyMap {
 
     public static var allPairs: [(mac: UInt16, hid: UInt16)] { pairs.map { (mac: $0.0, hid: $0.1) } }
 }
+
+/// HID usage for a typed ASCII character on a US layout. Lets ⌘-shortcuts typed on a software
+/// keyboard (⌘V, ⌘C, ⌘A…) go to the host as real key presses instead of text.
+public enum CharacterKeyMap {
+    private static let punctuation: [Character: UInt16] = [
+        " ": 0x2C, "-": 0x2D, "=": 0x2E, "[": 0x2F, "]": 0x30, "\\": 0x31,
+        ";": 0x33, "'": 0x34, "`": 0x35, ",": 0x36, ".": 0x37, "/": 0x38,
+    ]
+
+    /// The usage and whether Shift is needed to type `ch`, or nil when it has no direct key.
+    public static func usage(for ch: Character) -> (usage: UInt16, shift: Bool)? {
+        let scalars = ch.unicodeScalars
+        guard scalars.count == 1, let scalar = scalars.first, scalar.isASCII else { return nil }
+        switch scalar.value {
+        case 0x61...0x7A: return (UInt16(0x04 + scalar.value - 0x61), false) // a–z
+        case 0x41...0x5A: return (UInt16(0x04 + scalar.value - 0x41), true) // A–Z
+        case 0x31...0x39: return (UInt16(0x1E + scalar.value - 0x31), false) // 1–9
+        case 0x30: return (0x27, false) // 0
+        default: return punctuation[ch].map { ($0, false) }
+        }
+    }
+}

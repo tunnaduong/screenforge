@@ -225,7 +225,9 @@ final class AgentSession: @unchecked Sendable {
                 adapt(to: feedback)
             case .disconnect:
                 return
-            case .pong, .sessionRequest, .sessionStarted, .displayList, .authResult, .videoFrame, .sessionNotice, .unknown, .clipboard:
+            case let .clipboard(payload):
+                ClipboardWriter.apply(payload)
+            case .pong, .sessionRequest, .sessionStarted, .displayList, .authResult, .videoFrame, .sessionNotice, .unknown:
                 continue
             }
         }

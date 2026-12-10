@@ -381,12 +381,22 @@ public final class SessionController: ObservableObject, Identifiable {
             return
         }
         for ch in text {
-            let usage = Self.controlKeyUsage(for: ch) ?? 0
-            let chars: String? = usage == 0 ? String(ch) : nil
-            send(.key(KeyInput(usage: usage, characters: chars, isDown: true, modifiers: latchedModifiers)))
-            send(.key(KeyInput(usage: usage, characters: chars, isDown: false, modifiers: latchedModifiers)))
+            // With ⌘ latched, a letter must go as its key (⌘V), not as text, or the host drops it.
+            if let usage = Self.controlKeyUsage(for: ch) {
+                sendKeyPress(usage: usage, characters: nil, modifiers: latchedModifiers)
+            } else if let mapped = CharacterKeyMap.usage(for: ch) {
+                let modifiers = mapped.shift ? latchedModifiers.union(.shift) : latchedModifiers
+                sendKeyPress(usage: mapped.usage, characters: String(ch), modifiers: modifiers)
+            } else {
+                sendKeyPress(usage: 0, characters: String(ch), modifiers: latchedModifiers)
+            }
         }
         releaseLatchedModifiers()
+    }
+
+    private func sendKeyPress(usage: UInt16, characters: String?, modifiers: ModifierFlags) {
+        send(.key(KeyInput(usage: usage, characters: characters, isDown: true, modifiers: modifiers)))
+        send(.key(KeyInput(usage: usage, characters: characters, isDown: false, modifiers: modifiers)))
     }
 
     /// HID usage for a text character that is really a key press (Return, Tab), or nil for plain text.
