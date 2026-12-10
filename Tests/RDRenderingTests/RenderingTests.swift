@@ -4,6 +4,29 @@ import Metal
 import XCTest
 
 final class ViewportLayoutTests: XCTestCase {
+    func testObscuredBottomLetsZoomedImageReachTheBarsEdge() {
+        // 1000×2000 view, bottom half covered by bars and keyboard, zoomed 2×.
+        let layout = ViewportLayout(
+            contentSize: CGSize(width: 1000, height: 1000),
+            drawableSize: CGSize(width: 1000, height: 2000),
+            mode: .fit,
+            zoom: 2,
+            pan: CGPoint(x: 0, y: -10000),
+            obscuredBottom: 1000
+        )
+        XCTAssertEqual(layout.visibleRect, CGRect(x: 0, y: 0, width: 1000, height: 1000))
+        // Dragged all the way up: the image's bottom edge sits exactly at the top of the bars.
+        XCTAssertEqual(layout.contentRect.maxY, 1000, accuracy: 1e-6)
+        // Not zoomed: the whole image fits in the uncovered part.
+        let fit = ViewportLayout(
+            contentSize: CGSize(width: 1000, height: 1000),
+            drawableSize: CGSize(width: 1000, height: 2000),
+            mode: .fit,
+            obscuredBottom: 1000
+        )
+        XCTAssertEqual(fit.contentRect, CGRect(x: 0, y: 0, width: 1000, height: 1000))
+    }
+
     func testFitLetterboxes() {
         let layout = ViewportLayout(contentSize: CGSize(width: 1920, height: 1080), drawableSize: CGSize(width: 1000, height: 1000), mode: .fit)
         XCTAssertEqual(layout.scale, 1000.0 / 1920.0, accuracy: 1e-9)

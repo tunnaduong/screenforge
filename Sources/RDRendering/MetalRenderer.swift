@@ -37,6 +37,8 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
         var mode: ScalingMode = .fit
         var zoom: CGFloat = 1
         var pan: CGPoint = .zero
+        var obscuredTop: CGFloat = 0
+        var obscuredBottom: CGFloat = 0
         var clearColor = MTLClearColor(red: 0.06, green: 0.06, blue: 0.07, alpha: 1)
         var cursorTexture: (any MTLTexture)?
         var cursorSize = CGSize.zero
@@ -78,6 +80,12 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
         set { presentation.withLock { $0.pan = newValue } }
     }
 
+    /// Drawable pixels covered at the top and bottom by controls or the keyboard (see `ViewportLayout`).
+    public var obscuredInsets: (top: CGFloat, bottom: CGFloat) {
+        get { presentation.withLock { ($0.obscuredTop, $0.obscuredBottom) } }
+        set { presentation.withLock { $0.obscuredTop = newValue.top; $0.obscuredBottom = newValue.bottom } }
+    }
+
     public func setClearColor(red: Double, green: Double, blue: Double) {
         presentation.withLock { $0.clearColor = MTLClearColor(red: red, green: green, blue: blue, alpha: 1) }
     }
@@ -91,7 +99,9 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
             drawableSize: drawableSize,
             mode: p.mode,
             zoom: p.zoom,
-            pan: p.pan
+            pan: p.pan,
+            obscuredTop: p.obscuredTop,
+            obscuredBottom: p.obscuredBottom
         )
         layout.pan = layout.clamped(pan: p.pan)
         return layout
@@ -286,7 +296,9 @@ public final class MetalRenderer: NSObject, MTKViewDelegate, @unchecked Sendable
             drawableSize: drawableSize,
             mode: p.mode,
             zoom: p.zoom,
-            pan: p.pan
+            pan: p.pan,
+            obscuredTop: p.obscuredTop,
+            obscuredBottom: p.obscuredBottom
         )
         guard layout.isValid, let state = pipeline.state(layout: planes.layout, bicubic: layout.prefersBicubic) else {
             return planes

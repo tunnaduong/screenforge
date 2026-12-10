@@ -398,21 +398,29 @@ public final class RemoteDesktopUIView: MetalView, UIGestureRecognizerDelegate {
         renderer.zoom = zoom
         guard let after = renderer.layout(drawableSize: drawableSize) else { return }
         let w = after.contentRect.width, h = after.contentRect.height
-        let pan = CGPoint(x: f.x - n.x * w - (drawableSize.width - w) / 2, y: f.y - n.y * h - (drawableSize.height - h) / 2)
+        let visible = after.visibleRect
+        let pan = CGPoint(x: f.x - n.x * w - (visible.midX - w / 2), y: f.y - n.y * h - (visible.midY - h / 2))
         setPan(pan)
     }
 
-    private var lastLayoutHeight: CGFloat = 0
-
-    /// When the view gets shorter (keyboard or bars appear) while zoomed, keep what was at the bottom
-    /// edge at the new bottom edge: the desktop is pushed up instead of being covered.
-    override public func layoutSubviews() {
-        super.layoutSubviews()
-        let height = bounds.height
-        defer { lastLayoutHeight = height }
-        guard lastLayoutHeight > 0, height != lastLayoutHeight, renderer.zoom > 1.01 else { return }
-        let shrink = (lastLayoutHeight - height) * contentScaleFactor
-        setPan(CGPoint(x: renderer.pan.x, y: renderer.pan.y - shrink / 2))
+    /// Points at the top and bottom of this view covered by the app's bars and the keyboard.
+    /// The view itself fills the screen; the remote image is fitted and clamped to the uncovered part,
+    /// so its bottom edge can always be brought up just above the bars.
+    public func setObscured(top: CGFloat, bottom: CGFloat) {
+        let s = contentScaleFactor
+        let new = (top: top * s, bottom: bottom * s)
+        let old = renderer.obscuredInsets
+        guard abs(new.top - old.top) > 0.5 || abs(new.bottom - old.bottom) > 0.5 else { return }
+        renderer.obscuredInsets = new
+        if renderer.zoom > 1.01 {
+            // Keep what sat at the bottom of the visible area there: the keyboard pushes the desktop up.
+            // The visible centre moves by (Δtop − Δbottom) / 2; shifting the pan by −(Δtop + Δbottom) / 2
+            // on top of that moves the content up by exactly Δbottom.
+            let dTop = new.top - old.top, dBottom = new.bottom - old.bottom
+            setPan(CGPoint(x: renderer.pan.x, y: renderer.pan.y - (dTop + dBottom) / 2))
+        } else {
+            setPan(renderer.pan)
+        }
     }
 
     private func setPan(_ pan: CGPoint) {
@@ -433,10 +441,11 @@ public final class RemoteDesktopUIView: MetalView, UIGestureRecognizerDelegate {
     private func keepCursorVisible() {
         guard renderer.zoom > 1.01, let layout = renderer.layout(drawableSize: drawableSize) else { return }
         let p = layout.drawablePoint(fromNormalized: cursor)
-        let margin = min(drawableSize.width, drawableSize.height) * 0.12
+        let v = layout.visibleRect
+        let margin = min(v.width, v.height) * 0.12
         var dx: CGFloat = 0, dy: CGFloat = 0
-        if p.x < margin { dx = margin - p.x } else if p.x > drawableSize.width - margin { dx = drawableSize.width - margin - p.x }
-        if p.y < margin { dy = margin - p.y } else if p.y > drawableSize.height - margin { dy = drawableSize.height - margin - p.y }
+        if p.x < v.minX + margin { dx = v.minX + margin - p.x } else if p.x > v.maxX - margin { dx = v.maxX - margin - p.x }
+        if p.y < v.minY + margin { dy = v.minY + margin - p.y } else if p.y > v.maxY - margin { dy = v.maxY - margin - p.y }
         if dx != 0 || dy != 0 { setPan(CGPoint(x: renderer.pan.x + dx, y: renderer.pan.y + dy)) }
     }
 
@@ -481,12 +490,24 @@ public struct RemoteDesktopView: UIViewRepresentable {
     let renderer: MetalRenderer
     var mode: TouchInputMode
     var showsKeyboard: Bool
+    /// Points covered at the top and bottom of the view by bars and the keyboard.
+    var obscuredTop: CGFloat
+    var obscuredBottom: CGFloat
 
-    public init(session: SessionController, renderer: MetalRenderer, mode: TouchInputMode, showsKeyboard: Bool) {
+    public init(
+        session: SessionController,
+        renderer: MetalRenderer,
+        mode: TouchInputMode,
+        showsKeyboard: Bool,
+        obscuredTop: CGFloat = 0,
+        obscuredBottom: CGFloat = 0
+    ) {
         self.session = session
         self.renderer = renderer
         self.mode = mode
         self.showsKeyboard = showsKeyboard
+        self.obscuredTop = obscuredTop
+        self.obscuredBottom = obscuredBottom
     }
 
     public func makeUIView(context _: Context) -> RemoteDesktopUIView {
@@ -496,6 +517,7 @@ public struct RemoteDesktopView: UIViewRepresentable {
     public func updateUIView(_ view: RemoteDesktopUIView, context _: Context) {
         view.mode = mode
         view.setSoftwareKeyboard(visible: showsKeyboard)
+        view.setObscured(top: obscuredTop, bottom: obscuredBottom)
         view.requestRedraw()
     }
 }

@@ -31,24 +31,49 @@ public struct ViewportLayout: Equatable, Sendable {
     public var zoom: CGFloat
     /// Content offset from centered position, drawable pixels.
     public var pan: CGPoint
+    /// Drawable pixels at the top and bottom covered by controls or the keyboard. The image is fitted,
+    /// centered and clamped inside the uncovered part, so every edge of it can be brought into view.
+    public var obscuredTop: CGFloat
+    public var obscuredBottom: CGFloat
 
-    public init(contentSize: CGSize, drawableSize: CGSize, mode: ScalingMode, zoom: CGFloat = 1, pan: CGPoint = .zero) {
+    public init(
+        contentSize: CGSize,
+        drawableSize: CGSize,
+        mode: ScalingMode,
+        zoom: CGFloat = 1,
+        pan: CGPoint = .zero,
+        obscuredTop: CGFloat = 0,
+        obscuredBottom: CGFloat = 0
+    ) {
         self.contentSize = contentSize
         self.drawableSize = drawableSize
         self.mode = mode
         self.zoom = max(zoom, 1)
         self.pan = pan
+        self.obscuredTop = max(obscuredTop, 0)
+        self.obscuredBottom = max(obscuredBottom, 0)
     }
 
     public var isValid: Bool {
         contentSize.width > 0 && contentSize.height > 0 && drawableSize.width > 0 && drawableSize.height > 0
     }
 
+    /// The part of the drawable that is not covered, in drawable pixels.
+    public var visibleRect: CGRect {
+        let top = obscuredTop, bottom = obscuredBottom
+        // Ignore insets that would leave (almost) nothing visible.
+        guard drawableSize.height - top - bottom >= drawableSize.height * 0.2 else {
+            return CGRect(origin: .zero, size: drawableSize)
+        }
+        return CGRect(x: 0, y: top, width: drawableSize.width, height: drawableSize.height - top - bottom)
+    }
+
     /// Remote pixels → drawable pixels scale.
     public var scale: CGFloat {
         guard isValid else { return 1 }
-        let sx = drawableSize.width / contentSize.width
-        let sy = drawableSize.height / contentSize.height
+        let visible = visibleRect
+        let sx = visible.width / contentSize.width
+        let sy = visible.height / contentSize.height
         let base: CGFloat = switch mode {
         case .fit: min(sx, sy)
         case .fill: max(sx, sy)
@@ -60,9 +85,10 @@ public struct ViewportLayout: Equatable, Sendable {
     /// Maximum pan magnitude per axis that keeps content covering the viewport.
     public var panLimit: CGSize {
         let s = scale
+        let visible = visibleRect
         return CGSize(
-            width: max((contentSize.width * s - drawableSize.width) / 2, 0),
-            height: max((contentSize.height * s - drawableSize.height) / 2, 0)
+            width: max((contentSize.width * s - visible.width) / 2, 0),
+            height: max((contentSize.height * s - visible.height) / 2, 0)
         )
     }
 
@@ -78,7 +104,8 @@ public struct ViewportLayout: Equatable, Sendable {
         let w = contentSize.width * s
         let h = contentSize.height * s
         let p = clamped(pan: pan)
-        return CGRect(x: (drawableSize.width - w) / 2 + p.x, y: (drawableSize.height - h) / 2 + p.y, width: w, height: h)
+        let visible = visibleRect
+        return CGRect(x: visible.midX - w / 2 + p.x, y: visible.midY - h / 2 + p.y, width: w, height: h)
     }
 
     /// Destination rect in NDC: (left, bottom, right, top).

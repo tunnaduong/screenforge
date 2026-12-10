@@ -16,6 +16,11 @@ struct SessionView: View {
     @State private var showKeyboard = false
     @State private var showInfo = false
     @State private var hideTask: Task<Void, Never>?
+    #if os(iOS)
+    @State private var desktopFrame = CGRect.zero
+    @State private var topBarFrame = CGRect.zero
+    @State private var bottomBarsFrame = CGRect.zero
+    #endif
 
     var body: some View {
         ZStack {
@@ -90,7 +95,14 @@ struct SessionView: View {
         #if os(macOS)
         RemoteDesktopView(session: session, renderer: renderer, forwardAppShortcuts: settings.forwardAppShortcuts)
         #else
-        RemoteDesktopView(session: session, renderer: renderer, mode: settings.touchInputMode, showsKeyboard: showKeyboard)
+        RemoteDesktopView(
+            session: session,
+            renderer: renderer,
+            mode: settings.touchInputMode,
+            showsKeyboard: showKeyboard,
+            obscuredTop: obscuredTop,
+            obscuredBottom: obscuredBottom
+        )
         #endif
     }
 
@@ -171,14 +183,12 @@ struct SessionView: View {
     // MARK: iOS controls
 
     #if os(iOS)
-    /// The remote desktop is a sibling of the bars, not underneath them, so the bars never cover it.
-    /// The desktop area takes whatever space the bars leave, including when the keyboard is up.
+    /// The remote desktop fills the whole screen (keyboard area included) and the bars float on top.
+    /// The bars' measured frames tell the desktop how much of its top and bottom is covered, and it fits
+    /// and clamps the image to the uncovered part: when zoomed, the bottom of the remote screen can
+    /// always be dragged up to sit just above the bars and the keyboard.
     private var iOSLayout: some View {
-        VStack(spacing: 0) {
-            if controlsVisible {
-                topBar
-                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
-            }
+        ZStack {
             ZStack {
                 if let renderer = session.renderer {
                     desktop(renderer)
@@ -187,24 +197,45 @@ struct SessionView: View {
                 performanceHUD
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipped()
-            if showKeyboard {
-                ModifierBar(session: session)
+            .reportGlobalFrame($desktopFrame)
+            .ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                if controlsVisible {
+                    topBar
+                        .reportGlobalFrame($topBarFrame)
+                        .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                }
+                Spacer(minLength: 0)
+                VStack(spacing: 0) {
+                    if showKeyboard {
+                        ModifierBar(session: session)
+                    }
+                    if controlsVisible {
+                        bottomBar
+                            .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                    } else {
+                        revealButton
+                    }
+                }
+                .reportGlobalFrame($bottomBarsFrame)
             }
-            if controlsVisible {
-                bottomBar
-                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
-            } else {
-                // Its own strip below the desktop, so it never covers the remote screen.
-                revealButton
-                    .frame(maxWidth: .infinity)
-                    .background(Color.black)
-            }
+            .ignoresSafeArea(edges: controlsVisible ? [] : [.top])
         }
-        // When the controls are hidden, the desktop uses the full screen, up to the status bar area.
-        .ignoresSafeArea(edges: controlsVisible ? [] : [.top])
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: controlsVisible)
         .buttonStyle(.plain)
+    }
+
+    /// Points of the desktop covered by the top bar.
+    private var obscuredTop: CGFloat {
+        guard controlsVisible, topBarFrame != .zero, desktopFrame != .zero else { return 0 }
+        return max(topBarFrame.maxY - desktopFrame.minY, 0)
+    }
+
+    /// Points of the desktop covered by the bottom bars and the keyboard below them.
+    private var obscuredBottom: CGFloat {
+        guard bottomBarsFrame != .zero, desktopFrame != .zero else { return 0 }
+        return max(desktopFrame.maxY - bottomBarsFrame.minY, 0)
     }
 
     private var topBar: some View {
@@ -526,5 +557,19 @@ struct ConnectionInfoView: View {
         #if os(macOS)
         .frame(minWidth: 420, minHeight: 360)
         #endif
+    }
+}
+
+extension View {
+    /// Writes this view's frame in global (screen) coordinates into `frame` whenever it changes.
+    func reportGlobalFrame(_ frame: Binding<CGRect>) -> some View {
+        background(
+            GeometryReader { proxy in
+                let rect = proxy.frame(in: .global)
+                Color.clear
+                    .onAppear { frame.wrappedValue = rect }
+                    .onChange(of: rect) { _, new in frame.wrappedValue = new }
+            }
+        )
     }
 }
