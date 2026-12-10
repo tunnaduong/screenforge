@@ -290,6 +290,12 @@ public final class RemoteDesktopUIView: MetalView, UIGestureRecognizerDelegate {
             let t = g.translation(in: self)
             g.setTranslation(.zero, in: self)
             guard twoFingerIntent != .zoom else { return }
+            if renderer.zoom > 1.01 {
+                // Zoomed in: two fingers move the view around the remote desktop instead of scrolling it.
+                let s = contentScaleFactor
+                setPan(CGPoint(x: renderer.pan.x + t.x * s, y: renderer.pan.y + t.y * s))
+                return
+            }
             scrollTravel.x += t.x
             scrollTravel.y += t.y
             let distance = hypot(scrollTravel.x, scrollTravel.y)
