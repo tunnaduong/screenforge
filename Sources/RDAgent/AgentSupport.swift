@@ -39,8 +39,46 @@ public actor ConsolePairingApprover: PairingApprover {
 }
 
 #if os(macOS)
+import AppKit
 import ApplicationServices
 import CoreGraphics
+
+/// Asks with a dialog on this Mac's screen: used when the agent runs in the background (no terminal).
+/// Requests are serialized (one dialog at a time).
+public actor DialogPairingApprover: PairingApprover {
+    private let log = Log("pairing")
+
+    public init() {}
+
+    public func approve(_ request: PairingRequest) async -> Bool {
+        let approved = await MainActor.run { Self.ask(request) }
+        log.info("Pairing with \(request.name) \(approved ? "approved" : "denied")")
+        return approved
+    }
+
+    @MainActor
+    private static func ask(_ request: PairingRequest) -> Bool {
+        let app = NSApplication.shared
+        if app.activationPolicy() == .prohibited {
+            app.setActivationPolicy(.accessory) // no Dock icon, but allowed to show windows
+        }
+        app.activate()
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = "Allow “\(request.name)” to control this Mac?"
+        alert.informativeText = """
+        Only allow it if the device shows this same code:
+
+        \(request.code)
+
+        Device fingerprint: \(request.fingerprint)
+        """
+        alert.addButton(withTitle: "Allow")
+        alert.addButton(withTitle: "Deny")
+        alert.window.level = .floating
+        return alert.runModal() == .alertFirstButtonReturn
+    }
+}
 
 /// macOS privacy permissions the agent needs.
 public enum AgentPermissions {

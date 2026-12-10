@@ -25,9 +25,26 @@ struct ScreenForgeAgentMain {
               --fps N              maximum frame rate (default: 60)
               --test-pattern       stream a generated picture instead of the screen
               --trust-new-devices  approve every client without asking (testing only)
+              --install-service    run in the background at every login (pairing is asked in a dialog)
+              --uninstall-service  stop and remove the background service
             """)
             exit(0)
         }
+        if arguments.contains("--uninstall-service") {
+            ServiceInstaller.uninstall()
+            exit(0)
+        }
+        if arguments.contains("--install-service") {
+            do {
+                try ServiceInstaller.install(extraArguments: arguments.filter { $0 != "--install-service" })
+                exit(0)
+            } catch {
+                print("error: \(error.localizedDescription)")
+                exit(1)
+            }
+        }
+        // Without a terminal (background service), pairing requests are shown as a dialog.
+        let interactive = isatty(STDIN_FILENO) != 0
         func value(_ flag: String) -> String? {
             guard let i = arguments.firstIndex(of: flag), i + 1 < arguments.count else { return nil }
             return arguments[i + 1]
@@ -51,13 +68,20 @@ struct ScreenForgeAgentMain {
                 if !AgentPermissions.screenRecordingGranted {
                     AgentPermissions.requestScreenRecording()
                     print("Allow Screen Recording for this app in System Settings → Privacy & Security, then restart the agent.")
+                    if !interactive { restartWhenScreenRecordingGranted() }
                 }
                 if !AgentPermissions.accessibilityGranted(prompt: true) {
                     print("Allow Accessibility for this app so the agent can move the pointer and type, then restart the agent.")
                 }
             }
 
-            let approver: any PairingApprover = trustNew ? AutoApprover() : ConsolePairingApprover()
+            let approver: any PairingApprover = if trustNew {
+                AutoApprover()
+            } else if interactive {
+                ConsolePairingApprover()
+            } else {
+                DialogPairingApprover()
+            }
             let configuration = AgentConfiguration(
                 port: port,
                 serviceName: name,
@@ -83,6 +107,18 @@ struct ScreenForgeAgentMain {
         } catch {
             print("error: \(error.localizedDescription)")
             exit(1)
+        }
+    }
+
+    /// Screen capture only works after a restart once permission is given. As a background service,
+    /// exit when it is granted so launchd starts a fresh process that can capture.
+    private static func restartWhenScreenRecordingGranted() {
+        Task.detached {
+            while !AgentPermissions.screenRecordingGranted {
+                try? await Task.sleep(nanoseconds: 3_000_000_000)
+            }
+            print("Screen Recording allowed; restarting the agent.")
+            exit(0)
         }
     }
 }
