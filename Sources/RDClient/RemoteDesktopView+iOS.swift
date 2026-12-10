@@ -306,7 +306,7 @@ public final class RemoteDesktopUIView: MetalView, UIGestureRecognizerDelegate {
     }
 
     /// Fraction of finger travel applied to the remote page per swipe.
-    static let scrollSpeed: CGFloat = 0.6
+    static let scrollSpeed: CGFloat = 0.4
 
     private func sendScroll(_ delta: CGPoint) {
         let dx = scrollAxes.x ? delta.x : 0
