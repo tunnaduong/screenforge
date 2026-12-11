@@ -40,7 +40,12 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
-codesign --force --sign - --identifier "$BUNDLE_ID" "$APP"
+# A real certificate keeps the same code identity across builds, so macOS keeps the Screen
+# Recording / Accessibility permissions after an upgrade (ad-hoc signatures change every build).
+SIGN_IDENTITY="${SIGN_IDENTITY:-$(security find-identity -v -p codesigning | grep -v REVOKED | grep -m1 -oE '[0-9A-F]{40} "(Developer ID Application|Apple Development)' | cut -d' ' -f1)}"
+SIGN_IDENTITY="${SIGN_IDENTITY:--}"
+echo "Signing with: $SIGN_IDENTITY"
+codesign --force --sign "$SIGN_IDENTITY" --identifier "$BUNDLE_ID" --timestamp=none "$APP"
 codesign --verify --strict "$APP"
 
 mkdir -p dist

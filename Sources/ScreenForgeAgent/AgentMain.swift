@@ -75,11 +75,11 @@ struct ScreenForgeAgentMain {
                 if !AgentPermissions.screenRecordingGranted {
                     AgentPermissions.requestScreenRecording()
                     print("Allow Screen Recording for this app in System Settings → Privacy & Security, then restart the agent.")
-                    if !interactive { restartWhenScreenRecordingGranted() }
                 }
                 if !AgentPermissions.accessibilityGranted(prompt: true) {
                     print("Allow Accessibility for this app so the agent can move the pointer and type, then restart the agent.")
                 }
+                if !interactive { restartWhenPermissionsGranted() }
             }
 
             let approver: any PairingApprover = if trustNew {
@@ -119,13 +119,22 @@ struct ScreenForgeAgentMain {
 
     /// Screen capture only works after a restart once permission is given. As a background service,
     /// exit when it is granted so launchd starts a fresh process that can capture.
-    private static func restartWhenScreenRecordingGranted() {
+    /// As a service, exit as soon as a missing permission is granted so launchd restarts
+    /// a process that has it (macOS only applies Screen Recording and Accessibility at launch).
+    private static func restartWhenPermissionsGranted() {
+        let hadScreen = AgentPermissions.screenRecordingGranted
+        let hadInput = AgentPermissions.accessibilityGranted(prompt: false)
+        guard !hadScreen || !hadInput else { return }
         Task.detached {
-            while !AgentPermissions.screenRecordingGranted {
+            while true {
                 try? await Task.sleep(nanoseconds: 3_000_000_000)
+                let screen = AgentPermissions.screenRecordingGranted
+                let input = AgentPermissions.accessibilityGranted(prompt: false)
+                if (screen && !hadScreen) || (input && !hadInput) {
+                    print("Permission granted; restarting the agent.")
+                    exit(0)
+                }
             }
-            print("Screen Recording allowed; restarting the agent.")
-            exit(0)
         }
     }
 }
