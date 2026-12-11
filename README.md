@@ -1,6 +1,6 @@
 # ScreenForge
 
-**A free, open-source, native remote desktop client for iPhone, iPad and Mac — with Metal rendering.**
+**A cheap native remote desktop client for iPhone, iPad and Mac — with Metal rendering.**
 
 Type `vnc://100.64.10.20` and press **Connect**. No account, no subscription, no cloud server and no agent to install: ScreenForge talks directly to the remote computer over your LAN or [Tailscale](https://tailscale.com).
 
