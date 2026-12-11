@@ -2,8 +2,8 @@
 # Release URL and checksum are filled in when the release is published.
 class ScreenforgeAgent < Formula
   desc "Remote-desktop agent: streams H.264/HEVC video and accepts input from ScreenForge clients"
-  homepage "https://github.com/OWNER/REPO" # TODO: real repository
-  url "https://github.com/OWNER/REPO/releases/download/v0.1.0/screenforge-agent-0.1.0-macos-universal.tar.gz" # TODO
+  homepage "https://github.com/tunnaduong/screenforge" # TODO: real repository
+  url "https://github.com/tunnaduong/screenforge/releases/download/v0.1.0/screenforge-agent-0.1.0-macos-universal.tar.gz" # TODO
   sha256 "1feebccde9bd968ac7930bd6623a2332065024d66f6717c263f2ebfec5530340"
   license "MIT"
   version "0.1.0"
